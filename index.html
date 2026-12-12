@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Editorial Devfolio — Nitish Kumar</title>
+    <meta name="description" content="Editorial portfolio and interactive 3D web developer showcase with AI assistant and direct EmailJS contact integration." />
+    <meta property="og:title" content="Editorial Devfolio — Nitish Kumar" />
+    <meta property="og:description" content="Editorial portfolio and interactive 3D web developer showcase with AI assistant and direct EmailJS contact integration." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script>
+      // Gracefully silence harmless sandbox Vite HMR WebSocket connection errors in dev iframe
+      window.addEventListener('unhandledrejection', function (event) {
+        var str = String(event?.reason?.stack || event?.reason?.message || event?.reason || '');
+        if (str.indexOf('@vite/client') !== -1 || str.indexOf('WebSocket') !== -1 || str.indexOf('createWebSocketModuleRunnerTransport') !== -1) {
+          event.preventDefault();
+          if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
+        }
+      }, true);
+      window.addEventListener('error', function (event) {
+        var str = String(event?.filename || event?.message || '');
+        if (str.indexOf('@vite/client') !== -1 || str.indexOf('WebSocket') !== -1 || str.indexOf('createWebSocketModuleRunnerTransport') !== -1) {
+          event.preventDefault();
+          if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
+        }
+      }, true);
+    </script>
+  </head>
+  <body class="bg-[#F6F3EB] text-[#1C1B18] dark:bg-[#0B1320] dark:text-[#F3F4F6] selection:bg-[#1764E8] selection:text-white antialiased min-h-screen">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

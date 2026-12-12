@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E6DEC"/>
+      <stop offset="100%" stop-color="#0B3C9B"/>
+    </linearGradient>
+    <linearGradient id="dotGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Squircle Base with Royal Developer Blue Gradient -->
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+
+  <!-- Subtle Top Highlight -->
+  <path d="M4 16C4 9.373 9.373 4 16 4H48C54.627 4 60 9.373 60 16V22C60 22 45 25 32 25C19 25 4 22 4 22V16Z" fill="white" fill-opacity="0.08"/>
+
+  <!-- Monogram Glyph 'NK' with Drop Shadow -->
+  <g filter="url(#shadow)">
+    <!-- 'N' Path -->
+    <path d="M13 46V18H18.5L28.5 35V18H33.5V46H28.5L18.5 29V46H13Z" fill="#FFFFFF"/>
+    <!-- 'K' Path -->
+    <path d="M37.5 18H42.5V30.5L49 18H55.5L47.5 31.5L56 46H49.5L42.5 34V46H37.5V18Z" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Glowing Emerald Active Intelligence Dot -->
+  <circle cx="51.5" cy="14.5" r="4" fill="url(#dotGrad)" stroke="#FFFFFF" stroke-width="1.2"/>
+</svg>

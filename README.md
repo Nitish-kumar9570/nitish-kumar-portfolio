@@ -1,29 +1,28 @@
-# Editorial Devfolio — Nitish Kumar
+# Nitish Portfolio
 
-A modern, interactive editorial developer portfolio for **Nitish Kumar** (BCA — Data Science & Cyber Security, Mangalayatan University), engineered with **React 19**, **TypeScript**, **Tailwind CSS v4**, **Motion**, and **Three.js**.
+Personal portfolio website of **Nitish Kumar** — BCA undergraduate at Mangalayatan University focused on **Data Analysis**, **Computer Networking**, and **Cyber Security Fundamentals**. Built with **React 19**, **TypeScript**, **Vite**, and **Tailwind CSS v4**.
 
 ---
 
-## Key Features
+## Features
 
-- **Interactive 3D Networking & Data Flow Ecosystem**: Procedural Three.js workstation & full-screen 3D Studio modal with camera presets, exploded view, material themes, and 360° orbit controls.
-- **Selected Work & Dedicated Projects Archive**: Showcases verified projects with a dedicated searchable/filterable `/projects` page featuring:
-  1. **Car Price Prediction** — Random Forest Regressor & Streamlit ML App
-  2. **Sales Prediction Dashboard** — Predictive Marketing Analytics & Linear Regression
-  3. **Cafe Management System** — Python CLI Billing & Ordering Engine
-  4. **OmniCraft (All-in-One Tool)** — 239+ Client-Side Digital Utilities built with Next.js, TypeScript & Supabase
-- **Verified Certifications Library**: Interactive horizontal carousel & grid showcase with full-zoom preview modal, structured credential details, and direct PDF/image downloads (Skill India NSDC, Grant Thornton Bharat LearningGT, Simplilearn).
-- **100% API-Free Local AI Portfolio Assistant**: Dynamic keyword & relevance-scoring chatbot powered directly by local portfolio data — zero API keys required, zero hallucination, and automatic session privacy (no persisted history across visits).
-- **Real-Time Validated Contact Form (EmailJS)**: Client-side validation for Name, Email, and Message with instant visual feedback and direct EmailJS delivery.
-- **Interactive Resume & Light/Dark Theme**: Built-in ATS-friendly web resume (`/resume/`) with PDF generation/download and smooth Warm Cream / Deep Navy theme switching.
+- **About & Technical Profile**: Academic background, Data Analysis & Computer Networking focus, and interactive system console deck.
+- **Selected Work & Projects Archive**: Showcases verified projects with a dedicated searchable/filterable `/projects` view:
+  1. **Car Price Prediction** — Random Forest Regressor & Streamlit App
+  2. **Sales Prediction Dashboard** — Exploratory Data Analysis & Linear Regression Forecasting
+  3. **Cafe Management System** — Python CLI Ordering & Billing Engine
+  4. **OmniCraft (Side Project)** — Privacy-first web utility studio with 239+ browser-local tools
+- **Verified Certifications Library**: Interactive carousel and detail viewer with downloadable certificates (Skill India NSDC, Grant Thornton Bharat LearningGT, Simplilearn).
+- **Classic LaTeX-Style Web Resume (`/resume/`)**: Clean single-column ATS-friendly resume with properly formatted A4 PDF download and print support.
+- **Validated Contact Form (EmailJS)**: Client-side validation for Name, Email, and Message with direct inbox delivery.
+- **Light & Dark Theme**: Smooth switching between Warm Cream and Deep Navy themes.
 
 ---
 
 ## Tech Stack
 
 - **Frontend**: React 19, TypeScript, Vite, Tailwind CSS v4, Motion
-- **3D Graphics**: Three.js (`WebGLRenderer`, `RoomEnvironment`, procedural Canvas textures)
-- **Utilities & Integrations**: EmailJS (`@emailjs/browser`), jsPDF, Lucide React
+- **Utilities**: EmailJS (`@emailjs/browser`), jsPDF, Lucide React
 
 ---
 
@@ -37,7 +36,7 @@ cd nitish-kumar-portfolio
 # 2. Install dependencies
 npm install
 
-# 3. Configure environment variables (optional — defaults are pre-configured)
+# 3. Configure environment variables
 cp .env.example .env
 
 # 4. Run development server
@@ -52,7 +51,7 @@ npm run build
 ## Deploy on Vercel
 
 1. Push this repository to **GitHub**.
-2. Go to [vercel.com/new](https://vercel.com/new) and import your GitHub repository.
+2. Go to [vercel.com/new](https://vercel.com/new) and import your repository.
 3. Configure **Build & Output Settings**:
    - **Framework Preset**: `Vite`
    - **Build Command**: `npm run build`
@@ -66,7 +65,7 @@ npm run build
 
 ---
 
-## Connect with Nitish Kumar
+## Contact
 
 - **Email**: [nk765435@gmail.com](mailto:nk765435@gmail.com)
 - **GitHub**: [github.com/Nitish-kumar9570](https://github.com/Nitish-kumar9570)

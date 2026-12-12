@@ -23,7 +23,7 @@ export const Footer: React.FC<FooterProps> = ({
     <footer className="max-w-[1440px] mx-auto px-8 lg:px-14 py-10 border-t border-[#DEDCD4] dark:border-[#22324A] flex flex-col md:flex-row items-center justify-between text-xs text-[#7C7A73] dark:text-[#8E9BB0] gap-4 font-sans">
       <div className="flex items-center space-x-2">
         <span className="font-['Alex_Brush',cursive] text-2xl text-[#1C1B18] dark:text-white select-none">Nitish Kumar</span>
-        <span>© {new Date().getFullYear()} Nitish Kumar. Crafted with precision, data science, and security.</span>
+        <span>© {new Date().getFullYear()} Nitish Kumar. Data Analysis &amp; Computer Networking Portfolio.</span>
       </div>
       <div className="flex flex-wrap items-center gap-6 font-medium">
         <a

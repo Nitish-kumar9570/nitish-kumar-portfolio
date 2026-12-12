@@ -208,7 +208,7 @@ export const ContactSection: React.FC = () => {
           </h2>
 
           <p className="text-base text-[#58554F] dark:text-[#94A3B8] max-w-md leading-relaxed">
-            Available for research internships, data science projects, and cybersecurity opportunities.
+            Available for internships and entry-level opportunities in Data Analysis, Computer Networking, and Cyber Security.
             Send a direct message below, or contact me through my verified email and phone.
           </p>
 
@@ -291,7 +291,7 @@ export const ContactSection: React.FC = () => {
                 Send a Message
               </h3>
               <p className="text-xs text-[#7C7A73] dark:text-[#8E9BB0] mt-0.5">
-                Delivered straight to Nitish's inbox via EmailJS
+                Delivered straight to Nitish's inbox
               </p>
             </div>
             <div className="w-8 h-8 rounded-full bg-[#EBF2FE] dark:bg-[#192841] flex items-center justify-center text-[#1764E8] dark:text-blue-300">
@@ -500,11 +500,11 @@ export const ContactSection: React.FC = () => {
               {isSending ? (
                 <>
                   <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                  <span>Delivering via EmailJS...</span>
+                  <span>Sending Message...</span>
                 </>
               ) : (
                 <>
-                  <span>Send Message via EmailJS</span>
+                  <span>Send Message</span>
                   <span className="text-xs transition-transform group-hover:translate-x-0.5">↗</span>
                 </>
               )}

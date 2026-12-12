@@ -566,28 +566,35 @@ a:hover {
 }
 
 /* ==========================================================================
-   10. HIGH-FIDELITY A4 PDF PRINT ENGINE (100% PARSED LATEX MATCH)
+   10. HIGH-FIDELITY A4 PDF PRINT ENGINE (SPACIOUS OUTFIT + INTER LAYOUT)
    ========================================================================== */
 @page {
-  size: A4;
-  margin: 15mm 16mm; /* Harvard Standard printable margins */
+  size: A4 portrait;
+  margin: 14mm 15mm;
 }
 
 @media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
   html, body {
     background-color: #ffffff !important;
     background-image: none !important;
-    color: #000000 !important;
+    color: #182230 !important;
     font-size: 11px !important;
-    line-height: 1.45 !important;
+    line-height: 1.5 !important;
     font-family: var(--font-sans) !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   body::before {
     display: none !important;
   }
 
-  /* Clear screen UI modules */
+  /* Hide screen-only UI controls */
   .print-control-bar,
   .clipboard-toast,
   .copy-helper-hint,
@@ -599,103 +606,156 @@ a:hover {
     margin: 0 !important;
     padding: 0 !important;
     border: none !important;
+    border-radius: 0 !important;
     box-shadow: none !important;
     width: 100% !important;
     max-width: 100% !important;
     background: #ffffff !important;
     animation: none !important;
-    gap: 12px !important;
+    gap: 18px !important;
+  }
+
+  .resume-header {
+    gap: 5px !important;
+    margin-bottom: 4px !important;
   }
 
   .user-name {
-    font-size: 20px !important;
+    font-family: var(--font-heading) !important;
+    font-size: 22px !important;
     color: #000000 !important;
-    font-weight: 700 !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.4px !important;
   }
 
   .contact-row {
     font-size: 10.5px !important;
-    color: #000000 !important;
+    gap: 8px !important;
+    color: #0f172a !important;
   }
 
-  .contact-item {
-    color: #000000 !important;
+  .contact-item,
+  a.contact-item {
+    color: #0f172a !important;
+    text-decoration: none !important;
+  }
+
+  .contact-row .separator {
+    color: #cbd5e1 !important;
   }
 
   .location-badge {
     font-size: 10.5px !important;
-    color: #000000 !important;
+    font-weight: 600 !important;
+    color: #0f172a !important;
   }
 
   .section-block {
-    margin-bottom: 8px !important;
+    margin-bottom: 2px !important;
   }
 
   .section-heading {
-    font-size: 11.5px !important;
-    border-bottom: 1.2px solid #000000 !important;
+    font-family: var(--font-heading) !important;
+    font-size: 11.8px !important;
+    border-bottom: 1px solid #0f172a !important;
     color: #000000 !important;
-    margin-bottom: 6px !important;
-    font-weight: 700 !important;
+    padding-bottom: 3px !important;
+    margin-bottom: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.7px !important;
+    break-after: avoid;
+    page-break-after: avoid;
   }
 
   .objective-text {
-    font-size: 10.5px !important;
+    font-size: 10.8px !important;
+    line-height: 1.55 !important;
+    color: #334155 !important;
+    text-align: left !important;
   }
 
   .entry-card {
-    margin-bottom: 6px !important;
+    margin-bottom: 10px !important;
     padding: 0 !important;
     margin-left: 0 !important;
     margin-right: 0 !important;
     border-left: none !important;
     background: none !important;
     box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .entry-card:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .row-header {
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: baseline !important;
+    margin-bottom: 1.5px !important;
   }
 
   .row-title {
-    font-size: 11px !important;
+    font-size: 11.4px !important;
     color: #000000 !important;
     font-weight: 700 !important;
   }
 
   .row-timeline {
-    font-size: 10.5px !important;
+    font-size: 10.8px !important;
     color: #000000 !important;
     font-weight: 700 !important;
+    margin-top: 0 !important;
   }
 
   .row-subheader {
-    font-size: 10px !important;
-    margin-bottom: 2px !important;
+    font-size: 10.5px !important;
+    margin-bottom: 5px !important;
   }
 
   .row-subtitle, .row-location {
-    color: #000000 !important;
+    color: #0f172a !important;
+    font-style: italic !important;
   }
 
   .bullet-list {
-    margin-left: 14px !important;
-    gap: 1px !important;
+    margin-left: 16px !important;
+    gap: 3px !important;
   }
 
   .bullet-list li {
-    font-size: 10.5px !important;
-    color: #000000 !important;
+    font-size: 10.6px !important;
+    line-height: 1.5 !important;
+    color: #182230 !important;
+    padding-left: 2px !important;
   }
 
-  /* technical skills print formatting overrides */
+  .bullet-list li b {
+    color: #0f172a !important;
+    font-weight: 600 !important;
+  }
+
+  /* Technical skills print formatting */
+  .skills-container {
+    gap: 5px !important;
+  }
+
   .skills-row-block {
-    font-size: 10.5px !important;
-    line-height: 1.45 !important;
+    font-size: 10.6px !important;
+    line-height: 1.5 !important;
     margin-bottom: 0 !important;
     display: block !important;
   }
 
   .skills-category-lbl {
-    font-size: 10.5px !important;
+    font-size: 10.6px !important;
     color: #000000 !important;
     font-weight: 700 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    font-family: var(--font-sans) !important;
   }
 
   .skills-badge-list {
@@ -707,8 +767,9 @@ a:hover {
     border: none !important;
     background: none !important;
     padding: 0 !important;
-    color: #000000 !important;
-    font-size: 10.5px !important;
+    color: #182230 !important;
+    font-size: 10.6px !important;
+    font-weight: 400 !important;
   }
 
   .skill-badge::after {

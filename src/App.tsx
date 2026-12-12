@@ -1,12 +1,10 @@
 /**
- * App - Main Editorial Portfolio Application for Nitish Kumar
+ * App - Main Portfolio Application for Nitish Kumar
  * Integrates:
  * - Real-time scroll progress indicator and scroll-reveal entrance animations
  * - Instant bidirectional theme switching (Warm Cream <-> Deep Navy)
- * - 3D AI Robot Developer Procedural Workstation & Studio
- * - Direct EmailJS Contact Integration with Instant Verification
- * - Gemini AI Assistant with Google Search Grounding and High Thinking Mode
- * - Dynamic Projects & Certificate Carousels with Verified Credentials
+ * - Direct Contact Form Integration
+ * - Dynamic Projects & Verified Credentials Carousels
  */
 
 import React, { useState, useEffect } from 'react';
@@ -23,10 +21,7 @@ import { Footer } from './components/Footer.tsx';
 import { ScrollReveal } from './components/ScrollReveal.tsx';
 
 // Interactive Modals
-import { ThreeStudioModal } from './components/ThreeStudioModal.tsx';
-import { GeminiChatbot } from './components/GeminiChatbot.tsx';
 import { ResumeModal } from './components/ResumeModal.tsx';
-import { ProjectDetailModal } from './components/ProjectDetailModal.tsx';
 import { CertificateModal } from './components/CertificateModal.tsx';
 import { ProjectsPage } from './components/ProjectsPage.tsx';
 
@@ -93,18 +88,7 @@ export default function App() {
   const [showBackToTop, setShowBackToTop] = useState(false);
 
   // Modal states
-  const [isChatOpen, setIsChatOpen] = useState(false);
-  const [isStudioOpen, setIsStudioOpen] = useState(false);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
-
-  // Project detail modal state
-  const [projectModal, setProjectModal] = useState<{
-    isOpen: boolean;
-    selectedId: string;
-  }>({
-    isOpen: false,
-    selectedId: 'car-price-prediction',
-  });
 
   // Certificate modal state
   const [certModal, setCertModal] = useState<{
@@ -169,7 +153,6 @@ export default function App() {
           isDarkMode={isDarkMode}
           onToggleTheme={toggleTheme}
           onBackToHome={navigateToHome}
-          onOpenChat={() => setIsChatOpen(true)}
           onOpenResume={() => setIsResumeOpen(true)}
         />
       ) : (
@@ -178,18 +161,15 @@ export default function App() {
           <Navbar
             isDarkMode={isDarkMode}
             onToggleTheme={toggleTheme}
-            onOpenChat={() => setIsChatOpen(true)}
             onOpenResume={() => setIsResumeOpen(true)}
           />
 
           {/* Main Portfolio Content with Scroll Animations */}
           <main>
-            {/* 1. Hero Section with 3D AI Robot Developer */}
+            {/* 1. Hero Section */}
             <ScrollReveal direction="none" delay={0.1}>
               <HeroSection
                 isDarkMode={isDarkMode}
-                onOpenStudio={() => setIsStudioOpen(true)}
-                onOpenChat={() => setIsChatOpen(true)}
                 onOpenResume={() => setIsResumeOpen(true)}
               />
             </ScrollReveal>
@@ -239,38 +219,16 @@ export default function App() {
           exit={{ opacity: 0, scale: 0.8 }}
           onClick={scrollToTop}
           aria-label="Back to top"
-          className="fixed bottom-24 left-6 z-40 w-11 h-11 rounded-full bg-white dark:bg-[#152136] border border-[#DEDCD4] dark:border-[#22324A] text-[#1C1B18] dark:text-white flex items-center justify-center shadow-lg hover:bg-[#EBE7DC] dark:hover:bg-[#1E2C42] hover:scale-105 active:scale-95 transition-all cursor-pointer"
+          className="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-white dark:bg-[#152136] border border-[#DEDCD4] dark:border-[#22324A] text-[#1C1B18] dark:text-white flex items-center justify-center shadow-lg hover:bg-[#EBE7DC] dark:hover:bg-[#1E2C42] hover:scale-105 active:scale-95 transition-all cursor-pointer"
         >
           <ArrowUp className="w-5 h-5 text-[#1764E8]" />
         </motion.button>
       )}
 
-      {/* Full-Screen 3D Procedural Studio Modal */}
-      <ThreeStudioModal
-        isOpen={isStudioOpen}
-        onClose={() => setIsStudioOpen(false)}
-        isDarkMode={isDarkMode}
-      />
-
-      {/* Multi-Turn AI Dev Assistant with Search Grounding & High Thinking */}
-      <GeminiChatbot
-        isOpen={isChatOpen}
-        onToggle={() => setIsChatOpen((prev) => !prev)}
-        isDarkMode={isDarkMode}
-      />
-
-      {/* Academic CV & Coursework Modal with PDF Attachment & Viewer */}
+      {/* Academic CV & Resume Modal */}
       <ResumeModal
         isOpen={isResumeOpen}
         onClose={() => setIsResumeOpen(false)}
-      />
-
-      {/* Project Deep-Dive & Live Simulator Modal */}
-      <ProjectDetailModal
-        isOpen={projectModal.isOpen}
-        onClose={() => setProjectModal((prev) => ({ ...prev, isOpen: false }))}
-        selectedProjectId={projectModal.selectedId}
-        onSelectProject={(id) => setProjectModal({ isOpen: true, selectedId: id })}
       />
 
       {/* Official Certificate Verification Modal */}

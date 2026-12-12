@@ -64,8 +64,8 @@ export const SelectedWorkSection: React.FC<SelectedWorkSectionProps> = ({
           className="lg:col-span-4 lg:pb-1"
         >
           <p className="text-[15px] text-[#58554F] dark:text-[#94A3B8] leading-relaxed max-w-md">
-            A curated collection of web applications, platforms, and developer tooling.
-            Crafted with precision, high performance, and disciplined UX engineering.
+            Practical machine learning models, predictive analytics dashboards, Python CLI systems,
+            and side-project web utilities built from real datasets.
           </p>
         </motion.div>
 

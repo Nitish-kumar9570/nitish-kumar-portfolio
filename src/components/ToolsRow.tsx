@@ -12,7 +12,7 @@ const TOOLS = [
   { name: 'Streamlit', desc: 'Interactive web applications for data science and machine learning models' },
   { name: 'Kali Linux', desc: 'Penetration testing environment, network audits, and security toolsets' },
   { name: 'Parrot OS', desc: 'Security assessment, digital forensics, and privacy-focused computing' },
-  { name: 'Bug Bounty', desc: 'Vulnerability assessment, reconnaissance, and web security testing' },
+  { name: 'Computer Networking', desc: 'TCP/IP protocols, OSI model, subnetting, routing, and network defense' },
   { name: 'SQL & DBMS', desc: 'Relational database schema modeling, queries, and integrity controls' },
   { name: 'Power BI', desc: 'Business intelligence dashboards, metric KPIs, and visual analytics' },
   { name: 'OpenCV', desc: 'Computer vision, image processing, and visual neural network integration' },

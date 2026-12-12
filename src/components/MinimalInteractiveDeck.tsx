@@ -2,17 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import {
   Terminal,
-  Activity,
-  Layers,
-  Sparkles,
   ArrowRight,
-  Code2,
-  Database,
-  Network,
-  Cpu,
-  Shield,
-  CheckCircle2,
-  ExternalLink,
 } from 'lucide-react';
 
 interface TechStackPill {
@@ -22,27 +12,22 @@ interface TechStackPill {
 }
 
 const techStack: TechStackPill[] = [
-  { name: 'Python', category: 'ML & Automation', icon: '🐍' },
-  { name: 'Scikit-learn', category: 'Data Science', icon: '📈' },
-  { name: 'Streamlit', category: 'Web Apps', icon: '⚡' },
-  { name: 'React & TS', category: 'Frontend', icon: '⚛️' },
-  { name: 'Kali Linux', category: 'Cyber Security', icon: '🐉' },
-  { name: 'Computer Networks', category: 'Protocols & Routing', icon: '🖧' },
+  { name: 'Python', category: 'Data Analysis & ML', icon: '🐍' },
+  { name: 'Pandas & NumPy', category: 'Data Wrangling', icon: '📊' },
+  { name: 'Computer Networks', category: 'TCP/IP & OSI', icon: '🖧' },
+  { name: 'Scikit-learn', category: 'Predictive Models', icon: '📈' },
+  { name: 'Power BI', category: 'BI & Dashboards', icon: '📉' },
+  { name: 'Kali Linux', category: 'Network Security', icon: '🐉' },
   { name: 'SQL & DBMS', category: 'Relational DB', icon: '🗄️' },
-  { name: 'Git & GitHub', category: 'Version Control', icon: '🐙' },
+  { name: 'Streamlit', category: 'Analytics Apps', icon: '⚡' },
 ];
 
 interface MinimalInteractiveDeckProps {
   isDarkMode: boolean;
-  onOpenChat?: () => void;
   onOpenResume?: () => void;
 }
 
-export const MinimalInteractiveDeck: React.FC<MinimalInteractiveDeckProps> = ({
-  isDarkMode,
-  onOpenChat,
-  onOpenResume,
-}) => {
+export const MinimalInteractiveDeck: React.FC<MinimalInteractiveDeckProps> = () => {
   const [activeTab, setActiveTab] = useState<'stack' | 'terminal' | 'focus'>('stack');
 
   return (
@@ -144,16 +129,16 @@ export const MinimalInteractiveDeck: React.FC<MinimalInteractiveDeckProps> = ({
                 &gt; BCA 2nd Year @ Mangalayatan University (Aligarh)
               </p>
               <p className="text-slate-300">
-                &gt; Specializing in Data Science pipelines &amp; Machine Learning
+                &gt; Focused on Data Analysis, EDA &amp; Predictive Modeling
               </p>
               <p className="text-slate-300">
-                &gt; Cyber Security auditor (Bug Bounty / Vulnerability Assessment)
+                &gt; Computer Networking (TCP/IP, OSI Model) &amp; Cyber Security
+              </p>
+              <p className="text-cyan-300">
+                &gt; Top Project: Sales Prediction Dashboard (EDA &amp; Regression)
               </p>
               <p className="text-cyan-300">
                 &gt; Top Project: Car Price Prediction (Random Forest Regressor)
-              </p>
-              <p className="text-cyan-300">
-                &gt; Top Project: Sales Prediction Dashboard (Streamlit &amp; Regression)
               </p>
               <p className="text-amber-300">
                 $ contact --email
@@ -212,10 +197,10 @@ export const MinimalInteractiveDeck: React.FC<MinimalInteractiveDeckProps> = ({
                 </span>
                 <div>
                   <h5 className="text-xs font-bold text-[#141310] dark:text-white">
-                    Full-Stack Web Systems &amp; Modern UI
+                    Business Intelligence &amp; Data Visualization
                   </h5>
                   <p className="text-[11px] text-[#58554F] dark:text-[#94A3B8] mt-0.5 leading-relaxed">
-                    Crafting clean, responsive web experiences with React, TypeScript, and clean architecture.
+                    Turning datasets into clear KPI dashboards with Power BI, SQL, Matplotlib, and Seaborn.
                   </p>
                 </div>
               </div>

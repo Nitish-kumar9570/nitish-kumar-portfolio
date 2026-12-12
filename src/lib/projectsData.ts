@@ -65,13 +65,13 @@ export const INITIAL_PROJECTS: ProjectItem[] = [
     id: 'omnicraft-all-in-one-tool',
     number: '04',
     title: 'OmniCraft (All-in-One Tool)',
-    category: 'FULL-STACK WEB · DIGITAL UTILITIES',
+    category: 'SIDE PROJECT · WEB UTILITIES',
     description:
       'An all-in-one web studio offering 239+ high-performance digital utilities across PDF processing, image optimization, file conversion, calculators, developer tools, cybersecurity, and text formatting — engineered for 100% client-side privacy, instant ⌘K search, intent-driven navigation, and zero paywalls.',
     tech: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PDF-Lib'],
     githubUrl: 'https://github.com/Nitish-kumar9570/OmniCraft--All-in-one-Tool-',
     liveUrl: 'https://omni-craft-all-in-one-tool.vercel.app/',
-    image: '/assets/aistudio/image_82483639.png',
+    image: '/image/omnicraft_tool.png',
     mockupType: 'generic',
     accentColor: '#7C3AED',
   },
@@ -89,9 +89,11 @@ export function getStoredProjects(): ProjectItem[] {
       const omniCraftProject = INITIAL_PROJECTS.find((p) => p.id === 'omnicraft-all-in-one-tool');
       let migrated = false;
       const updated = parsed.map((item: ProjectItem) => {
-        if (item.id === 'portfolio-hub' && omniCraftProject) {
-          migrated = true;
-          return omniCraftProject;
+        if ((item.id === 'portfolio-hub' || item.id === 'omnicraft-all-in-one-tool') && omniCraftProject) {
+          if (item.id === 'portfolio-hub' || (item.image && item.image.includes('/assets/aistudio/'))) {
+            migrated = true;
+            return omniCraftProject;
+          }
         }
         return item;
       });

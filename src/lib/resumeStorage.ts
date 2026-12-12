@@ -1,7 +1,7 @@
 /**
- * resumeStorage.ts - Resume PDF Generator & Store for Nitish Kumar
- * Built from Nitish Kumar's authentic Jake's LaTeX Tech Resume
- * Focus: Data Science & Cyber Security (Mangalayatan University BCA)
+ * resumeStorage.ts - Official A4 Resume PDF Generator & Store for Nitish Kumar
+ * Matches the classic Outfit + Inter executive LaTeX resume layout with generous
+ * inter-section breathing room, inline bold highlights, and clean page flow.
  */
 
 import { jsPDF } from 'jspdf';
@@ -14,7 +14,18 @@ export interface AttachedResumePdf {
   isCustom: boolean;
 }
 
+export interface EmbeddedFontBuffers {
+  interRegular?: string;
+  interMedium?: string;
+  interSemiBold?: string;
+  interBold?: string;
+  interMediumItalic?: string;
+  outfitBold?: string;
+  outfitExtraBold?: string;
+}
+
 const STORAGE_KEY = 'nk_attached_resume_pdf';
+export const OFFICIAL_RESUME_PDF_URL = '/Nitish_Kumar_Resume.pdf?v=20260412';
 
 export function getAttachedResumePdf(): AttachedResumePdf | null {
   if (typeof window === 'undefined') return null;
@@ -49,266 +60,549 @@ export function removeAttachedResumePdf(): void {
   }
 }
 
+interface TextRun {
+  text: string;
+  bold?: boolean;
+}
+
 /**
- * Generates official Jake's LaTeX tech resume PDF for Nitish Kumar
+ * Generates an executive Outfit + Inter A4 resume PDF for Nitish Kumar
+ * with generous inter-section spacing, crisp typography, and zero split entries.
  */
-export function createOfficialResumePdf(): jsPDF {
+export function createOfficialResumePdf(fonts?: EmbeddedFontBuffers): jsPDF {
   const doc = new jsPDF({
     orientation: 'portrait',
     unit: 'pt',
     format: 'a4',
   });
 
-  const pageWidth = doc.internal.pageSize.getWidth();
-  const margin = 36;
-  const contentWidth = pageWidth - margin * 2;
-  let y = 38;
+  // Register embedded Inter & Outfit TrueType fonts when provided
+  let hasInter = false;
+  let hasOutfit = false;
 
-  // 1. Header (Centered LaTeX Style)
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(20);
-  doc.setTextColor(15, 23, 42); // slate-900
-  doc.text('NITISH KUMAR', pageWidth / 2, y, { align: 'center' });
-  y += 14;
+  if (fonts?.interRegular && fonts?.interBold && fonts?.interMediumItalic) {
+    doc.addFileToVFS('Inter-Regular.ttf', fonts.interRegular);
+    doc.addFont('Inter-Regular.ttf', 'Inter', 'normal');
 
-  // Contact line
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8.5);
-  doc.setTextColor(51, 65, 85); // slate-700
-  const contactText = '+91 9570170283  |  nk765435@gmail.com  |  github.com/Nitish-kumar9570  |  linkedin.com/in/nitishkumar7654';
-  doc.text(contactText, pageWidth / 2, y, { align: 'center' });
-  y += 11;
+    doc.addFileToVFS('Inter-Bold.ttf', fonts.interBold);
+    doc.addFont('Inter-Bold.ttf', 'Inter', 'bold');
 
-  doc.setFontSize(8);
-  doc.setTextColor(100, 116, 139); // slate-500
-  doc.text('Aligarh, Uttar Pradesh, India  •  Seeking Research & Professional Internships', pageWidth / 2, y, { align: 'center' });
-  y += 14;
+    doc.addFileToVFS('Inter-MediumItalic.ttf', fonts.interMediumItalic);
+    doc.addFont('Inter-MediumItalic.ttf', 'Inter', 'italic');
 
-  // Helper for section headings (LaTeX style thin black rule)
-  const addSectionHeading = (title: string) => {
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(10);
-    doc.setTextColor(15, 23, 42);
-    doc.text(title.toUpperCase(), margin, y);
-    y += 3;
-    doc.setDrawColor(15, 23, 42);
-    doc.setLineWidth(0.8);
-    doc.line(margin, y, pageWidth - margin, y);
-    y += 11;
+    if (fonts.interSemiBold) {
+      doc.addFileToVFS('Inter-SemiBold.ttf', fonts.interSemiBold);
+      doc.addFont('Inter-SemiBold.ttf', 'InterSemi', 'normal');
+    }
+    if (fonts.interMedium) {
+      doc.addFileToVFS('Inter-Medium.ttf', fonts.interMedium);
+      doc.addFont('Inter-Medium.ttf', 'InterMedium', 'normal');
+    }
+    hasInter = true;
+  }
+
+  if (fonts?.outfitExtraBold && fonts?.outfitBold) {
+    doc.addFileToVFS('Outfit-ExtraBold.ttf', fonts.outfitExtraBold);
+    doc.addFont('Outfit-ExtraBold.ttf', 'Outfit', 'bold');
+
+    doc.addFileToVFS('Outfit-Bold.ttf', fonts.outfitBold);
+    doc.addFont('Outfit-Bold.ttf', 'Outfit', 'normal');
+    hasOutfit = true;
+  }
+
+  const BODY_FONT = hasInter ? 'Inter' : 'helvetica';
+  const SEMI_FONT = hasInter && fonts?.interSemiBold ? 'InterSemi' : BODY_FONT;
+  const HEADING_FONT = hasOutfit ? 'Outfit' : BODY_FONT;
+
+  const setBodyRegular = () => doc.setFont(BODY_FONT, 'normal');
+  const setBodySemiBold = () => {
+    if (SEMI_FONT === 'InterSemi') {
+      doc.setFont('InterSemi', 'normal');
+    } else {
+      doc.setFont(BODY_FONT, 'bold');
+    }
+  };
+  const setBodyBold = () => doc.setFont(BODY_FONT, 'bold');
+  const setBodyItalic = () => doc.setFont(BODY_FONT, 'italic');
+  const setHeadingBold = () => doc.setFont(HEADING_FONT, 'bold');
+
+  const pageWidth = doc.internal.pageSize.getWidth(); // 595.28 pt
+  const pageHeight = doc.internal.pageSize.getHeight(); // 841.89 pt
+  const marginX = 42;
+  const marginTop = 42;
+  const marginBottom = 42;
+  const contentWidth = pageWidth - marginX * 2; // 511.28 pt
+  let y = marginTop;
+
+  const COLORS = {
+    black: [0, 0, 0] as [number, number, number],
+    heading: [15, 23, 42] as [number, number, number],
+    body: [24, 34, 48] as [number, number, number],
+    profile: [51, 65, 85] as [number, number, number],
+    separator: [203, 213, 225] as [number, number, number],
+    rule: [15, 23, 42] as [number, number, number],
   };
 
-  // Helper for bullet points with text wrap
-  const addBullet = (boldPrefix: string, text: string) => {
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(8);
-    doc.setTextColor(15, 23, 42);
-    doc.text('•', margin + 6, y);
+  const ensureSpace = (needed: number) => {
+    if (y + needed > pageHeight - marginBottom) {
+      doc.addPage();
+      y = marginTop;
+    }
+  };
 
-    const fullLine = boldPrefix ? `${boldPrefix} ${text}` : text;
-    doc.setFont('helvetica', 'normal');
-    doc.setTextColor(51, 65, 85);
+  /**
+   * Renders rich text consisting of normal and semi-bold/bold inline runs with accurate
+   * word-level wrapping and zero right-margin overflow.
+   */
+  const renderRichRuns = (
+    startX: number,
+    maxWidth: number,
+    runs: TextRun[],
+    fontSize: number,
+    lineHeight: number,
+    bodyColor: [number, number, number] = COLORS.body,
+    useFullBold = false
+  ) => {
+    interface WordToken {
+      word: string;
+      bold: boolean;
+      width: number;
+    }
 
-    const splitLines = doc.splitTextToSize(fullLine, contentWidth - 18);
-    // Draw first line with bold prefix if exists
-    if (boldPrefix) {
-      doc.setFont('helvetica', 'bold');
-      doc.setTextColor(15, 23, 42);
-      doc.text(boldPrefix, margin + 14, y);
-      const prefixWidth = doc.getTextWidth(boldPrefix + ' ');
-      doc.setFont('helvetica', 'normal');
-      doc.setTextColor(51, 65, 85);
+    doc.setFontSize(fontSize);
 
-      const remainingFirstLine = splitLines[0].substring(boldPrefix.length).trim();
-      doc.text(remainingFirstLine, margin + 14 + prefixWidth, y);
+    // Measure space width in regular body font
+    setBodyRegular();
+    const spaceW = doc.getTextWidth(' ');
 
-      for (let i = 1; i < splitLines.length; i++) {
-        y += 10;
-        doc.text(splitLines[i], margin + 14, y);
-      }
-    } else {
-      for (let i = 0; i < splitLines.length; i++) {
-        if (i > 0) y += 10;
-        doc.text(splitLines[i], margin + 14, y);
+    const tokens: WordToken[] = [];
+    for (const run of runs) {
+      const parts = run.text.split(/\s+/).filter(Boolean);
+      for (const word of parts) {
+        if (run.bold) {
+          if (useFullBold) setBodyBold();
+          else setBodySemiBold();
+        } else {
+          setBodyRegular();
+        }
+        tokens.push({
+          word,
+          bold: !!run.bold,
+          width: doc.getTextWidth(word),
+        });
       }
     }
-    y += 10.5;
+
+    // Group tokens into wrapped lines
+    const lines: WordToken[][] = [];
+    let currentLine: WordToken[] = [];
+    let currentW = 0;
+
+    for (const tok of tokens) {
+      const addedW = currentLine.length === 0 ? tok.width : spaceW + tok.width;
+      if (currentLine.length > 0 && currentW + addedW > maxWidth) {
+        lines.push(currentLine);
+        currentLine = [tok];
+        currentW = tok.width;
+      } else {
+        currentLine.push(tok);
+        currentW += addedW;
+      }
+    }
+    if (currentLine.length > 0) lines.push(currentLine);
+
+    ensureSpace(lines.length * lineHeight + 2);
+
+    for (let li = 0; li < lines.length; li++) {
+      const line = lines[li];
+      let x = startX;
+      for (let ti = 0; ti < line.length; ti++) {
+        const tok = line[ti];
+        const nextTok = line[ti + 1];
+        if (tok.bold) {
+          if (useFullBold) setBodyBold();
+          else setBodySemiBold();
+          doc.setTextColor(...COLORS.heading);
+        } else {
+          setBodyRegular();
+          doc.setTextColor(...bodyColor);
+        }
+        doc.text(tok.word, x, y);
+        const nextStartsWithPunct = nextTok && /^[.,;:!?)]/.test(nextTok.word);
+        x += tok.width + (nextStartsWithPunct ? 0 : spaceW);
+      }
+      if (li < lines.length - 1) {
+        y += lineHeight;
+      }
+    }
+
+    y += lineHeight;
   };
 
-  // 2. PROFESSIONAL PROFILE
-  addSectionHeading('Professional Profile');
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8);
-  doc.setTextColor(51, 65, 85);
-  const profileLines = doc.splitTextToSize(
-    'Highly motivated Computer Science undergraduate (BCA) specializing in Data Science pipelines and Cyber Security audits. Capable in building intelligent automation scripts, configuring secure system models, and modeling predictive analytics frameworks using Python. Combines solid database management logic (DBMS) and hands-on exposure to vulnerability assessments on Kali Linux environments, aiming to deliver robust software architectures and contribute to advanced analytics and threat-hunting tasks.',
-    contentWidth
-  );
-  doc.text(profileLines, margin, y);
-  y += profileLines.length * 9.5 + 4;
+  // =========================================================================
+  // 1. EXECUTIVE HEADER (Centered Outfit + Inter Style matching reference)
+  // =========================================================================
+  setHeadingBold();
+  doc.setFontSize(20.5);
+  doc.setTextColor(...COLORS.black);
+  doc.text('NITISH KUMAR', pageWidth / 2, y, { align: 'center', charSpace: 0.4 });
+  y += 17;
 
-  // 3. EDUCATION
-  addSectionHeading('Education');
+  // Contact row — crisp dark text with subtle vertical dividers & clickable PDF links
+  setBodyRegular();
+  doc.setFontSize(8.9);
 
-  // Mangalayatan University
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(9);
-  doc.setTextColor(15, 23, 42);
-  doc.text('Mangalayatan University', margin, y);
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8.5);
-  doc.text('2024 – Present', pageWidth - margin, y, { align: 'right' });
-  y += 10;
-
-  doc.setFont('helvetica', 'italic');
-  doc.setFontSize(8);
-  doc.setTextColor(71, 85, 105);
-  doc.text('Bachelor of Computer Applications (BCA)', margin, y);
-  doc.text('Aligarh, UP', pageWidth - margin, y, { align: 'right' });
-  y += 9.5;
-
-  addBullet('', 'Focusing on computational logic, systems architecture, data science lifecycles, and relational database management (DBMS).');
-  addBullet('', 'Configuring system penetration testing setups (Kali Linux, Parrot OS) to audit secure architectures and identify network vulnerabilities.');
-  addBullet('', 'Utilizing Linux command scripts and relational SQL architectures to model data and configure environment assets.');
-  y += 2;
-
-  // Intermediate BSEB
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(9);
-  doc.setTextColor(15, 23, 42);
-  doc.text('Bihar School Examination Board (BSEB)', margin, y);
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8.5);
-  doc.text('2021 – 2023', pageWidth - margin, y, { align: 'right' });
-  y += 10;
-
-  doc.setFont('helvetica', 'italic');
-  doc.setFontSize(8);
-  doc.setTextColor(71, 85, 105);
-  doc.text('12th Standard — Intermediate (PCM Stream)', margin, y);
-  doc.text('Patna, Bihar', pageWidth - margin, y, { align: 'right' });
-  y += 9.5;
-
-  addBullet('', 'Graduated with focus in Mathematics, Physics, and Chemistry.');
-  addBullet('', 'Developed strong analytical capabilities, discrete arithmetic analysis skills, and algorithmic logic.');
-  y += 2;
-
-  // High School Matriculation
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(9);
-  doc.setTextColor(15, 23, 42);
-  doc.text('Bihar School Examination Board (BSEB)', margin, y);
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8.5);
-  doc.text('2020 – 2021', pageWidth - margin, y, { align: 'right' });
-  y += 10;
-
-  doc.setFont('helvetica', 'italic');
-  doc.setFontSize(8);
-  doc.setTextColor(71, 85, 105);
-  doc.text('10th Standard — High School Matriculation', margin, y);
-  doc.text('Patna, Bihar', pageWidth - margin, y, { align: 'right' });
-  y += 13;
-
-  // 4. TECHNICAL SKILLS
-  addSectionHeading('Technical Skills');
-  const skillCategories = [
-    { label: 'Programming Languages', value: 'Python (Proficient), C++, SQL, JavaScript, HTML5, CSS3' },
-    { label: 'Data Science & AI Libraries', value: 'Data Analytics, NumPy, Pandas, Matplotlib, OpenCV (Computer Vision), Scikit-Learn' },
-    { label: 'Cybersecurity & DevOps', value: 'Bug Bounty Hunting (Beginner), Vulnerability Assessment, Kali Linux, Parrot OS, Prompt Engineering, Bash Scripting' },
+  const contactParts: Array<{ text: string; url?: string; isSep?: boolean }> = [
+    { text: '+91 9570170283', url: 'tel:+919570170283' },
+    { text: '   |   ', isSep: true },
+    { text: 'nk765435@gmail.com', url: 'mailto:nk765435@gmail.com' },
+    { text: '   |   ', isSep: true },
+    { text: 'github.com/Nitish-kumar9570', url: 'https://github.com/Nitish-kumar9570' },
+    { text: '   |   ', isSep: true },
+    { text: 'linkedin.com/in/nitishkumar7654', url: 'https://www.linkedin.com/in/nitishkumar7654/' },
   ];
 
-  skillCategories.forEach((sc) => {
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(8);
-    doc.setTextColor(15, 23, 42);
-    const prefix = `${sc.label}: `;
-    doc.text(prefix, margin, y);
-    const prefixW = doc.getTextWidth(prefix);
-    doc.setFont('helvetica', 'normal');
-    doc.setTextColor(51, 65, 85);
-    doc.text(sc.value, margin + prefixW, y);
-    y += 10.5;
-  });
-  y += 3;
+  const totalContactWidth = contactParts.reduce((acc, part) => acc + doc.getTextWidth(part.text), 0);
+  let cx = (pageWidth - totalContactWidth) / 2;
 
-  // 5. ACADEMIC PROJECTS
-  addSectionHeading('Academic Projects');
+  for (const part of contactParts) {
+    const w = doc.getTextWidth(part.text);
+    if (part.isSep) {
+      doc.setTextColor(...COLORS.separator);
+      doc.text(part.text, cx, y);
+    } else {
+      doc.setTextColor(...COLORS.heading);
+      doc.text(part.text, cx, y);
+      if (part.url && !part.url.startsWith('tel:')) {
+        doc.link(cx, y - 9, w, 12, { url: part.url });
+      }
+    }
+    cx += w;
+  }
+  y += 14.5;
 
-  // Project 1
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(9);
-  doc.setTextColor(15, 23, 42);
-  doc.text('Sales Prediction & Marketing Analytics Dashboard', margin, y);
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8.5);
-  doc.text('2026', pageWidth - margin, y, { align: 'right' });
-  y += 10;
+  // Location & focus subtitle (SemiBold crisp dark)
+  setBodySemiBold();
+  doc.setFontSize(8.8);
+  doc.setTextColor(...COLORS.heading);
+  doc.text(
+    'Aligarh, Uttar Pradesh, India  •  Data Analysis  •  Computer Networking  •  Cyber Security Fundamentals',
+    pageWidth / 2,
+    y,
+    { align: 'center' }
+  );
+  y += 22;
 
-  doc.setFont('helvetica', 'italic');
-  doc.setFontSize(8);
-  doc.setTextColor(71, 85, 105);
-  doc.text('Python • Scikit-learn • Streamlit • Pandas • Plotly', margin, y);
-  y += 9.5;
+  // Helper: Classic Section Heading with generous spacing above & below
+  let isFirstSection = true;
+  const addSectionHeading = (title: string, minContentHeight = 46) => {
+    if (!isFirstSection) {
+      y += 14; // Generous breathing room between sections
+    }
+    isFirstSection = false;
+    ensureSpace(minContentHeight + 22);
 
-  addBullet('Developed', 'an end-to-end predictive analytics web application using Streamlit to forecast future sales and optimize marketing spend.');
-  addBullet('Built and trained', 'a Linear Regression model using Scikit-learn to predict revenue based on ad expenditures, audience segments, and platform metrics.');
-  addBullet('Conducted', 'extensive Exploratory Data Analysis (EDA) utilizing Pandas, Seaborn, and Plotly to engineer automated marketing trend visualizations.');
-  y += 2;
+    setHeadingBold();
+    doc.setFontSize(10.2);
+    doc.setTextColor(...COLORS.black);
+    doc.text(title.toUpperCase(), marginX, y, { charSpace: 0.65 });
+    y += 4;
+    doc.setDrawColor(...COLORS.rule);
+    doc.setLineWidth(0.75);
+    doc.line(marginX, y, pageWidth - marginX, y);
+    y += 14;
+  };
 
-  // Project 2
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(9);
-  doc.setTextColor(15, 23, 42);
-  doc.text('Car Price Prediction System', margin, y);
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8.5);
-  doc.text('2026', pageWidth - margin, y, { align: 'right' });
-  y += 10;
+  // Helper: Entry Header (Bold left title + right timeline, crisp italic subheader)
+  const addEntryHeader = (
+    title: string,
+    timeline: string,
+    subtitle: string,
+    location?: string,
+    estimatedEntryHeight = 58
+  ) => {
+    ensureSpace(estimatedEntryHeight);
 
-  doc.setFont('helvetica', 'italic');
-  doc.setFontSize(8);
-  doc.setTextColor(71, 85, 105);
-  doc.text('Python • Random Forest • Scikit-learn • Streamlit • Pandas', margin, y);
-  y += 9.5;
+    setBodyBold();
+    doc.setFontSize(9.4);
+    doc.setTextColor(...COLORS.black);
+    doc.text(title, marginX, y);
 
-  addBullet('Engineered', 'an end-to-end Machine Learning pipeline to predict the resale value of used cars based on vehicle age, mileage, fuel type, and transmission.');
-  addBullet('Trained and optimized', 'a Random Forest Regressor model using Scikit-learn with robust data preprocessing and feature engineering.');
-  addBullet('Deployed', 'an interactive web application using Streamlit and Matplotlib, enabling users to receive real-time automobile price estimations.');
-  y += 2;
+    setBodyBold();
+    doc.setFontSize(8.9);
+    doc.setTextColor(...COLORS.black);
+    doc.text(timeline, pageWidth - marginX, y, { align: 'right' });
+    y += 12.5;
 
-  // Project 3
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(9);
-  doc.setTextColor(15, 23, 42);
-  doc.text('Interactive Portfolio Hub', margin, y);
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8.5);
-  doc.text('2026', pageWidth - margin, y, { align: 'right' });
-  y += 10;
+    setBodyItalic();
+    doc.setFontSize(8.6);
+    doc.setTextColor(...COLORS.heading);
+    doc.text(subtitle, marginX, y);
+    if (location) {
+      doc.text(location, pageWidth - marginX, y, { align: 'right' });
+    }
+    y += 13.5;
+  };
 
-  doc.setFont('helvetica', 'italic');
-  doc.setFontSize(8);
-  doc.setTextColor(71, 85, 105);
-  doc.text('HTML5 • CSS3 • JavaScript (ES6) • GSAP • EmailJS API', margin, y);
-  y += 9.5;
+  // Helper: Airy hanging-indent bullet supporting inline bold segments
+  const addBullet = (runs: TextRun[], useFullBold = false) => {
+    const bulletX = marginX + 6;
+    const textX = marginX + 16;
+    const textW = contentWidth - 16;
+    const fontSize = 8.7;
+    const lineHeight = 13;
 
-  addBullet('Designed and developed', 'a responsive portfolio featuring a modern glassmorphic UI, dynamic project galleries, and modal preview systems.');
-  addBullet('Engineered', 'immersive fluid animations, interactive micro-interactions, and custom starfield backgrounds utilizing GSAP and HTML5 Canvas APIs.');
-  addBullet('Integrated', 'browser-side configurations, persistent dark/light theme toggles, and a serverless contact form processed via EmailJS.');
-  y += 3;
+    ensureSpace(lineHeight + 3);
+    setBodyBold();
+    doc.setFontSize(9.2);
+    doc.setTextColor(...COLORS.black);
+    doc.text('•', bulletX, y);
 
+    renderRichRuns(textX, textW, runs, fontSize, lineHeight, COLORS.body, useFullBold);
+    y += 2;
+  };
+
+  // =========================================================================
+  // 2. PROFESSIONAL PROFILE
+  // =========================================================================
+  addSectionHeading('Professional Profile', 62);
+  renderRichRuns(
+    marginX,
+    contentWidth,
+    [
+      {
+        text: 'Analytical and detail-oriented Bachelor of Computer Applications (BCA) undergraduate at Mangalayatan University with a core focus on Data Analysis and Computer Networking, complemented by Cyber Security fundamentals. Skilled in Python, SQL, Pandas, NumPy, Power BI, and Scikit-learn for data cleaning, Exploratory Data Analysis (EDA), KPI visualization, and predictive modeling. Grounded in TCP/IP protocols, the OSI model, routing fundamentals, network defense, and Linux environments (Kali Linux, Parrot OS), with part-time experience building practical web utilities.',
+      },
+    ],
+    8.8,
+    13.4,
+    COLORS.profile
+  );
+
+  // =========================================================================
+  // 3. EDUCATION
+  // =========================================================================
+  addSectionHeading('Education', 95);
+
+  addEntryHeader(
+    'Mangalayatan University',
+    '2024 – Present',
+    'Bachelor of Computer Applications (BCA) — 2nd Year',
+    'Aligarh, UP',
+    95
+  );
+  addBullet([
+    { text: 'Core coursework in ' },
+    {
+      text: 'Data Analysis, Computer Networking (TCP/IP, OSI Model, Routing), Relational Database Management (DBMS/SQL)',
+      bold: true,
+    },
+    { text: ', Data Structures & Algorithms, and Operating Systems.' },
+  ]);
+  addBullet([
+    { text: 'Building practical ' },
+    { text: 'data analysis, EDA, and predictive modeling workflows', bold: true },
+    { text: ' using Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn, and Streamlit.' },
+  ]);
+  addBullet([
+    { text: 'Practicing ' },
+    { text: 'network protocol analysis, network defense, and vulnerability assessment', bold: true },
+    { text: ' in ' },
+    { text: 'Kali Linux and Parrot OS', bold: true },
+    { text: ' environments.' },
+  ]);
+  y += 7;
+
+  addEntryHeader(
+    'Bihar School Examination Board (BSEB)',
+    '2021 – 2023',
+    '12th Standard — Intermediate (PCM Stream)',
+    'Patna, Bihar',
+    52
+  );
+  addBullet([
+    {
+      text: 'Graduated with focus in Mathematics, Physics, and Chemistry, developing strong quantitative reasoning, probability, and analytical problem-solving skills.',
+    },
+  ]);
+  y += 7;
+
+  addEntryHeader(
+    'Bihar School Examination Board (BSEB)',
+    '2020 – 2021',
+    '10th Standard — High School Matriculation',
+    'Patna, Bihar',
+    32
+  );
+
+  // =========================================================================
+  // 4. TECHNICAL SKILLS
+  // =========================================================================
+  addSectionHeading('Technical Skills', 90);
+  const skillCategories = [
+    {
+      label: 'Data Analysis & Visualization:',
+      value:
+        'Python (Proficient), Pandas, NumPy, Power BI, SQL (DBMS), Exploratory Data Analysis (EDA), Matplotlib, Seaborn, Scikit-Learn',
+    },
+    {
+      label: 'Computer Networking & Security:',
+      value:
+        'TCP/IP & OSI Model, Subnetting & Routing, Network Protocols, Network Defense, Kali Linux, Parrot OS, Vulnerability Assessment, Threat Analysis',
+    },
+    {
+      label: 'Programming & Systems:',
+      value: 'Python, SQL, C++, JavaScript, HTML5 / CSS3, Linux / Bash, Git & GitHub',
+    },
+    {
+      label: 'Tools & Side Utilities:',
+      value: 'Streamlit, Jupyter Notebook, MS Excel, VS Code, OpenCV, Next.js / React (Part-Time)',
+    },
+  ];
+
+  for (const sc of skillCategories) {
+    renderRichRuns(
+      marginX,
+      contentWidth,
+      [
+        { text: sc.label, bold: true },
+        { text: sc.value },
+      ],
+      8.7,
+      13.2,
+      COLORS.body,
+      true
+    );
+    y += 3.5;
+  }
+
+  // =========================================================================
+  // 5. TECHNICAL PROJECTS
+  // =========================================================================
+  addSectionHeading('Technical Projects', 96);
+
+  addEntryHeader(
+    'Sales Prediction & Marketing Analytics Dashboard',
+    '2026',
+    'Python • Pandas • Linear Regression • Scikit-learn • Streamlit • Matplotlib • Seaborn',
+    undefined,
+    92
+  );
+  addBullet([
+    { text: 'Analyzed', bold: true },
+    {
+      text: 'multi-channel advertising and sales datasets through structured Exploratory Data Analysis (EDA) using Pandas, Matplotlib, and Seaborn to uncover key revenue drivers.',
+    },
+  ]);
+  addBullet([
+    { text: 'Built and deployed', bold: true },
+    {
+      text: 'a Linear Regression forecasting model in Scikit-learn with an interactive Streamlit dashboard enabling real-time scenario analysis and marketing ROI insights.',
+    },
+  ]);
+  y += 8;
+
+  addEntryHeader(
+    'Car Price Prediction System',
+    '2026',
+    'Python • Pandas • NumPy • Random Forest • Scikit-learn • Streamlit',
+    undefined,
+    92
+  );
+  addBullet([
+    { text: 'Processed and cleaned', bold: true },
+    {
+      text: 'historical automobile datasets using Pandas and NumPy, applying categorical encoding and feature engineering across age, mileage, fuel type, and transmission.',
+    },
+  ]);
+  addBullet([
+    { text: 'Trained and published', bold: true },
+    {
+      text: 'a Random Forest Regressor in Scikit-learn deployed on Streamlit Cloud for instant, data-driven vehicle resale valuations.',
+    },
+  ]);
+  y += 8;
+
+  addEntryHeader(
+    'Cafe Management System',
+    '2025',
+    'Python • CLI Application • Data Structures • Billing Logic',
+    undefined,
+    66
+  );
+  addBullet([
+    { text: 'Built', bold: true },
+    {
+      text: 'a terminal-based restaurant ordering and billing automation system with dynamic dictionary structures, multi-item cart tracking, input validation, and percentage-based discount invoicing.',
+    },
+  ]);
+  y += 8;
+
+  addEntryHeader(
+    'OmniCraft — All-in-One Digital Utility Studio (Side Project)',
+    '2026',
+    'Next.js • TypeScript • Tailwind CSS • Supabase • PDF-Lib',
+    undefined,
+    66
+  );
+  addBullet([
+    { text: 'Created', bold: true },
+    {
+      text: 'a privacy-focused web utility platform hosting 239+ browser-local tools (PDF, image, converters, calculators, developer & security utilities) with instant Cmd+K search and zero server uploads.',
+    },
+  ]);
+
+  // =========================================================================
   // 6. CERTIFICATIONS
-  addSectionHeading('Certifications');
-  addBullet('', 'Data Science Foundations – Skill India (Completed)');
-  addBullet('', 'Cyber Security Professional – Skill India (Completed)');
-  addBullet('', 'Generative AI for Business – LearningGT (Completed)');
-  y += 3;
+  // =========================================================================
+  addSectionHeading('Certifications', 95);
+  addBullet([{ text: 'Cyber Security', bold: true }, { text: '– Skill India (NSDC) (2024)' }]);
+  addBullet([
+    { text: 'Certificate in Cyber Security Fundamentals', bold: true },
+    { text: '– Grant Thornton Bharat (LearningGT) (April 2026)' },
+  ]);
+  addBullet([
+    { text: 'Marketing Automation E-learning Programme', bold: true },
+    { text: '– Grant Thornton Bharat (LearningGT) (March 2026)' },
+  ]);
+  addBullet([
+    { text: 'Generative AI for Business E-learning Programme', bold: true },
+    { text: '– Grant Thornton Bharat (LearningGT) (2026)' },
+  ]);
+  addBullet([
+    { text: 'Introduction to Artificial Intelligence', bold: true },
+    { text: '– Simplilearn (2024)' },
+  ]);
 
+  // =========================================================================
   // 7. CORE COMPETENCIES & LANGUAGES
-  addSectionHeading('Core Competencies & Languages');
-  addBullet('Analytical Problem Solving:', 'Experienced in analyzing complex data trends and debugging software issues.');
-  addBullet('Languages:', 'English (Professional Proficiency), Hindi (Native / Bilingual)');
-  addBullet('Interests:', 'AI Automation, Cyber Security Audits, Bug Bounty Hunting, Speech Recognition systems');
+  // =========================================================================
+  addSectionHeading('Core Competencies & Languages', 70);
+  addBullet(
+    [
+      { text: 'Core Strengths:', bold: true },
+      {
+        text: 'Data Cleaning & EDA, Power BI Reporting, Predictive Analytics, TCP/IP & OSI Networking, and Network Defense Fundamentals.',
+      },
+    ],
+    true
+  );
+  addBullet(
+    [
+      { text: 'Languages:', bold: true },
+      { text: 'English (Professional Proficiency), Hindi (Native / Bilingual)' },
+    ],
+    true
+  );
+  addBullet(
+    [
+      { text: 'Interests:', bold: true },
+      {
+        text: 'Data Analytics & Business Intelligence, Computer Networking & Protocols, Network Defense & Cyber Security',
+      },
+    ],
+    true
+  );
 
   return doc;
 }
@@ -317,8 +611,7 @@ export function getActiveResumePdfDataUrl(attachedPdf?: AttachedResumePdf | null
   if (attachedPdf && attachedPdf.fileDataUrl) {
     return attachedPdf.fileDataUrl;
   }
-  const doc = createOfficialResumePdf();
-  return doc.output('datauristring');
+  return OFFICIAL_RESUME_PDF_URL;
 }
 
 export function downloadResumePdf(attachedPdf?: AttachedResumePdf | null): void {
@@ -331,9 +624,8 @@ export function downloadResumePdf(attachedPdf?: AttachedResumePdf | null): void 
     document.body.removeChild(link);
     return;
   }
-  // Download official pre-rendered Nitish_Kumar_Resume.pdf
   const link = document.createElement('a');
-  link.href = '/Nitish_Kumar_Resume.pdf';
+  link.href = OFFICIAL_RESUME_PDF_URL;
   link.download = 'Nitish_Kumar_Resume.pdf';
   document.body.appendChild(link);
   link.click();

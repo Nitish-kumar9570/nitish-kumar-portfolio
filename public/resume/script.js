@@ -34,10 +34,5 @@ function showToast(label) {
   }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  console.log(
-    "%cNitish Kumar — Professional Resume Console\n%cJake's LaTeX Tech Resume active. Ready for recruiters. 🚀",
-    "color: #2563eb; font-size: 14px; font-weight: bold;",
-    "color: #64748b; font-size: 11px;"
-  );
-});
+// Contact copy utilities ready
+

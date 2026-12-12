@@ -1,23 +1,19 @@
 /**
- * Navbar - Monogram brand, navigation links, 3D Studio launcher, theme switcher & CTA
+ * Navbar - Monogram brand, navigation links, resume trigger, theme switcher & CTA
  */
 
 import React from 'react';
-import { Sun, Moon, Sparkles, FileText } from 'lucide-react';
+import { Sun, Moon, FileText } from 'lucide-react';
 
 interface NavbarProps {
   isDarkMode: boolean;
   onToggleTheme: () => void;
-  onOpenChat: () => void;
-  onOpenStudio?: () => void;
   onOpenResume: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   isDarkMode,
   onToggleTheme,
-  onOpenChat,
-  onOpenResume,
 }) => {
   return (
     <header className="sticky top-0 z-40 bg-[#F6F3EB]/90 dark:bg-[#0B1320]/90 backdrop-blur-md border-b border-[#DEDCD4] dark:border-[#22324A] transition-colors duration-300 font-sans">
@@ -71,18 +67,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           </a>
         </div>
 
-        {/* Actions: AI Chat, Resume, Theme Switcher & Let's Talk CTA */}
+        {/* Actions: Resume, Theme Switcher & Let's Talk CTA */}
         <div className="flex items-center space-x-3 sm:space-x-4">
-
-          {/* AI Assistant Quick Trigger */}
-          <button
-            onClick={onOpenChat}
-            className="hidden sm:inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-[#EBF2FE] dark:bg-[#192841] text-xs font-semibold text-[#1764E8] dark:text-blue-300 hover:bg-[#d8e6fd] dark:hover:bg-[#223659] transition-colors cursor-pointer"
-            title="Ask Nitish AI Dev Assistant"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-            <span>Ask AI</span>
-          </button>
 
           {/* Academic CV & Professional Resume Website Trigger (Same-Tab Navigation) */}
           <a

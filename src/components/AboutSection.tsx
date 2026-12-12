@@ -36,7 +36,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenResume }) => {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-3xl md:text-4xl lg:text-[42px] leading-tight font-serif text-[#141310] dark:text-white max-w-3xl"
         >
-          Designing interfaces with clarity, developing with{' '}
+          Turning raw data into clarity, building networks with{' '}
           <span className="font-serif-italic font-normal text-[#1764E8]">discipline.</span>
         </motion.h3>
       </div>
@@ -52,10 +52,13 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenResume }) => {
             transition={{ duration: 0.5, delay: 0.15 }}
             className="text-base md:text-lg text-[#58554F] dark:text-[#94A3B8] leading-relaxed"
           >
-            Hello! I'm Nitish Kumar, a final year Bachelor of Computer Applications (BCA)
-            student with an enduring curiosity for web technologies. My path in computer
-            science began with curiosity about how software shapes daily life, leading me
-            directly into full-stack web engineering.
+            Hello! I&apos;m Nitish Kumar, a 2nd-year Bachelor of Computer Applications (BCA)
+            student at Mangalayatan University with a dedicated focus on{' '}
+            <span className="font-semibold text-[#141310] dark:text-white">Data Analysis</span>{' '}
+            and{' '}
+            <span className="font-semibold text-[#141310] dark:text-white">Computer Networking</span>.
+            My path in technology is driven by curiosity about how raw data reveals meaningful
+            patterns and how network architectures keep modern systems connected, reliable, and secure.
           </motion.p>
           <motion.p
             initial={{ opacity: 0, y: 15 }}
@@ -64,10 +67,12 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenResume }) => {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-base md:text-lg text-[#58554F] dark:text-[#94A3B8] leading-relaxed"
           >
-            I thrive in the intersection of thoughtful design aesthetics and performant
-            frontend engineering. Whether building state-driven React interfaces, configuring
-            RESTful endpoints with Node.js, or structuring responsive systems with Tailwind
-            CSS, my priority is consistently craft, accessibility, and clean architecture.
+            I work hands-on with Python, Pandas, NumPy, SQL, Power BI, and Scikit-learn to clean
+            datasets, conduct Exploratory Data Analysis (EDA), and build predictive dashboards,
+            while strengthening my technical command of TCP/IP protocols, the OSI model, routing
+            fundamentals, and Cyber Security on Kali Linux and Parrot OS. Alongside my core focus,
+            I also enjoy building practical web utilities part-time to turn analytical ideas into
+            accessible digital tools.
           </motion.p>
 
           {/* Metrics Row with Staggered Scroll Animation */}
@@ -116,7 +121,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenResume }) => {
           className="lg:col-span-5"
         >
           <div className="bg-[#FAF8F3] dark:bg-[#101827] border border-[#DEDCD4] dark:border-[#22324A] rounded-lg p-7 lg:p-8 space-y-6 shadow-[0_2px_4px_rgba(0,0,0,0.02)]">
-            {/* Header & Final Year Badge */}
+            {/* Header & Year Badge */}
             <div className="flex items-center justify-between pb-4 border-b border-[#E8E5DD] dark:border-[#1E2C42]">
               <span className="text-xs uppercase font-bold tracking-[0.2em] text-[#1764E8]">
                 ACADEMIC JOURNEY
@@ -135,7 +140,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenResume }) => {
                 Bachelor of Computer Applications (BCA) · 2024 — Present
               </p>
               <p className="text-xs text-[#7C7A73] dark:text-[#8E9BB0] mt-0.5">
-                Aligarh, Uttar Pradesh · Data Science & Cyber Security Focus
+                Aligarh, Uttar Pradesh · Data Analysis &amp; Computer Networking Focus
               </p>
             </div>
 
@@ -144,19 +149,19 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenResume }) => {
               <li className="flex items-start">
                 <span className="text-[#1764E8] mr-2.5 font-bold">▪</span>
                 <span>
-                  Computational logic, systems architecture, data science lifecycles, and relational database management (DBMS).
+                  Data analysis workflows, relational database management (SQL &amp; DBMS), statistical reasoning, and Power BI reporting.
                 </span>
               </li>
               <li className="flex items-start">
                 <span className="text-[#1764E8] mr-2.5 font-bold">▪</span>
                 <span>
-                  Penetration testing setups (Kali Linux, Parrot OS) to audit secure architectures and identify vulnerabilities.
+                  Computer Networking foundations (TCP/IP, OSI Model, subnetting, routing) and security labs on Kali Linux &amp; Parrot OS.
                 </span>
               </li>
               <li className="flex items-start">
                 <span className="text-[#1764E8] mr-2.5 font-bold">▪</span>
                 <span>
-                  Machine learning pipelines with Python (Scikit-learn, Pandas, Streamlit) and secure web engineering.
+                  Predictive analytics and Machine Learning pipelines using Python (Pandas, NumPy, Scikit-learn, Matplotlib, Streamlit).
                 </span>
               </li>
             </ul>

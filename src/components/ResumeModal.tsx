@@ -11,7 +11,6 @@ import {
   ZoomIn,
   ZoomOut,
   RotateCcw,
-  Sparkles,
   ShieldCheck,
   GraduationCap,
   Briefcase,
@@ -51,6 +50,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
   const [zoomLevel, setZoomLevel] = useState<number>(100); // 85 to 125%
 
   const resumePrintRef = useRef<HTMLDivElement>(null);
+  const resumeIframeRef = useRef<HTMLIFrameElement>(null);
 
   useEffect(() => {
     if (isOpen) {
@@ -92,6 +92,15 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
   };
 
   const handlePrint = () => {
+    if (activeTab === 'website' && resumeIframeRef.current?.contentWindow) {
+      resumeIframeRef.current.contentWindow.focus();
+      resumeIframeRef.current.contentWindow.print();
+      return;
+    }
+    if (activeTab === 'pdf') {
+      downloadResumePdf(attachedPdf);
+      return;
+    }
     window.print();
   };
 
@@ -104,15 +113,16 @@ NITISH KUMAR — CURRICULUM VITAE
 Aligarh, Uttar Pradesh / Patna, Bihar, India
 Phone: +91 9570170283 | Email: nk765435@gmail.com
 LinkedIn: linkedin.com/in/nitishkumar7654 | GitHub: github.com/Nitish-kumar9570
+Unstop: unstop.com/u/nitiskum77560
 ===================================================================
 
-PROFESSIONAL SUMMARY
-Highly motivated Computer Science undergraduate (BCA) at Mangalayatan University specializing in Data Science pipelines, Machine Learning modeling, Computer Networking, and Cyber Security audits. Experienced in training predictive models with Scikit-learn, conducting Exploratory Data Analysis (Pandas, Seaborn), performing network packet audits, and assessing software architectures for vulnerabilities.
+PROFESSIONAL PROFILE
+Analytical and detail-oriented Bachelor of Computer Applications (BCA) undergraduate at Mangalayatan University with a core focus on Data Analysis and Computer Networking, complemented by Cyber Security fundamentals. Skilled in Python, SQL, Pandas, NumPy, Power BI, and Scikit-learn for data cleaning, Exploratory Data Analysis (EDA), KPI visualization, and predictive modeling. Grounded in TCP/IP protocols, the OSI model, routing fundamentals, network defense, and Linux environments (Kali Linux, Parrot OS), with part-time experience building practical web utilities.
 
 EDUCATION
 • Mangalayatan University, Aligarh, UP (2024 – Present)
   Bachelor of Computer Applications (BCA) — 2nd Year
-  Key Coursework: Data Structures & Algorithms, Relational Database Management (DBMS), Computer Networks, Operating Systems, Machine Learning Foundations.
+  Key Coursework: Data Analysis, Computer Networking (TCP/IP, OSI Model, Routing), Relational DBMS (SQL), Data Structures & Algorithms, Operating Systems.
 
 • Bihar School Examination Board (BSEB), Patna (2021 – 2023)
   Higher Secondary Certificate (12th Intermediate) — PCM Stream (Physics, Chemistry, Mathematics)
@@ -121,43 +131,43 @@ EDUCATION
   Secondary School Certificate (10th Matriculation)
 
 TECHNICAL SKILLS
-• Programming Languages: Python (Proficient), C/C++, SQL (PostgreSQL, MySQL), JavaScript, HTML5/CSS3
-• Data Science & ML: Scikit-learn, Pandas, NumPy, Matplotlib, Seaborn, OpenCV, Predictive Modeling, Exploratory Data Analysis (EDA)
-• Networking & Cyber Security: Computer Networking (TCP/IP, Subnetting, OSI Model, Routing), Kali Linux, Parrot OS, Wireshark, Burp Suite, Nmap, Vulnerability Assessment, OWASP Top 10
-• Developer Tools & Systems: Git, GitHub, Linux/Bash Scripting, VS Code, Streamlit, Jupyter Notebook, REST APIs
+• Data Analysis & Visualization: Python (Proficient), Pandas, NumPy, Power BI, SQL (DBMS), Exploratory Data Analysis (EDA), Matplotlib, Seaborn, Scikit-Learn
+• Computer Networking & Security: TCP/IP & OSI Model, Subnetting & Routing, Network Protocols, Network Defense, Kali Linux, Parrot OS, Vulnerability Assessment, Threat Analysis
+• Programming & Systems: Python, SQL, C++, JavaScript, HTML5/CSS3, Linux/Bash, Git & GitHub
+• Tools & Side Utilities: Streamlit, Jupyter Notebook, MS Excel, VS Code, OpenCV, Next.js/React (Part-Time)
 
-FEATURED PROJECTS
-1. Car Price Prediction System (2026)
-   Technologies: Python, Random Forest, Scikit-learn, Streamlit, Pandas
-   • Engineered an end-to-end Machine Learning pipeline predicting automobile resale prices based on mileage, vehicle age, fuel type, and transmission.
-   • Trained and tuned a Random Forest Regressor yielding high accuracy on multi-feature automotive datasets.
-   • Built and deployed an interactive Streamlit web dashboard for real-time inference.
+TECHNICAL PROJECTS
+1. Sales Prediction & Marketing Analytics Dashboard (2026)
+   Technologies: Python, Pandas, Linear Regression, Scikit-learn, Streamlit, Matplotlib, Seaborn
+   • Analyzed multi-channel advertising and sales datasets through structured Exploratory Data Analysis (EDA) using Pandas, Matplotlib, and Seaborn to uncover key revenue drivers.
+   • Built and trained a Linear Regression forecasting model in Scikit-learn to evaluate marketing ROI and predict future sales performance.
+   • Deployed an interactive Streamlit analytics dashboard enabling real-time scenario analysis and data-backed marketing insights.
 
-2. Sales Prediction & Forecasting Analytics (2026)
-   Technologies: Python, Scikit-learn, Linear Regression, Pandas, Seaborn, Plotly
-   • Formulated predictive regression models to forecast multi-channel sales and advertising ROI.
-   • Executed comprehensive exploratory data analysis (EDA) with statistical correlation matrices.
-   • Deployed interactive visual dashboard allowing dynamic budget scenario simulations.
+2. Car Price Prediction System (2026)
+   Technologies: Python, Pandas, NumPy, Random Forest, Scikit-learn, Streamlit
+   • Processed and cleaned historical automobile datasets using Pandas and NumPy, applying categorical encoding and feature engineering across age, mileage, fuel type, and transmission.
+   • Trained and optimized a Random Forest Regressor in Scikit-learn to estimate used car resale valuations with reliable predictive accuracy.
+   • Published an interactive Streamlit Cloud web app delivering instant, data-driven vehicle price estimations.
 
-3. Network Reconnaissance & Security Scanner (2026)
-   Technologies: Python, Socket Programming, Scapy, Kali Linux, Nmap
-   • Developed automated network scanning and port inspection scripts for active host discovery.
-   • Conducted protocol-level traffic inspection with Wireshark to verify transmission integrity.
-   • Authored security audit reports outlining mitigations for exposed services and open ports.
+3. Cafe Management System (2025)
+   Technologies: Python, CLI Application, Data Structures, Billing Logic
+   • Built a terminal-based restaurant ordering and billing automation system using dynamic dictionary structures, multi-item cart workflows, strict input validation, and percentage-based discount invoicing.
 
-4. Modern Editorial Portfolio Hub (2026)
-   Technologies: React 19, TypeScript, Tailwind CSS, Express, Gemini API
-   • Designed and developed an editorial-grade developer portfolio with interactive terminal and responsive layout.
-   • Integrated client-side theme controls and server-side AI assistant proxy.
+4. OmniCraft — All-in-One Digital Utility Studio (Side Project) (2026)
+   Technologies: Next.js, TypeScript, Tailwind CSS, Supabase, PDF-Lib
+   Live: https://omni-craft-all-in-one-tool.vercel.app/
+   • Created a privacy-focused web utility platform hosting 239+ browser-local tools (PDF, image, converters, calculators, developer & security utilities) with instant ⌘K search and zero server uploads.
 
 CERTIFICATIONS
-• Data Science Foundations — Skill India
-• Cyber Security Professional — Skill India
-• Generative AI for Business — LearningGT
+• Cyber Security — Skill India (NSDC) (2024)
+• Certificate in Cyber Security Fundamentals — Grant Thornton Bharat (LearningGT) (April 2026)
+• Marketing Automation E-learning Programme — Grant Thornton Bharat (LearningGT) (March 2026)
+• Generative AI for Business E-learning Programme — Grant Thornton Bharat (LearningGT) (2026)
+• Introduction to Artificial Intelligence — Simplilearn (2024)
 
 LANGUAGES & COMPETENCIES
 • Languages: English (Professional Proficiency), Hindi (Native / Bilingual)
-• Core Competencies: Analytical Thinking, Network Protocols, Data Cleansing, Vulnerability Scanning
+• Core Competencies: Data Analysis & EDA, Power BI & Reporting, TCP/IP & OSI Networking, Network Defense & Linux Security
 ===================================================================`;
 
   return (
@@ -221,7 +231,7 @@ LANGUAGES & COMPETENCIES
                   </span>
                 </div>
                 <p className="text-xs text-[#737067] dark:text-[#8E9CB2] mt-0.5">
-                  BCA 2nd Year · Data Science & Cyber Security · Mangalayatan University
+                  BCA 2nd Year · Data Analysis &amp; Computer Networking · Mangalayatan University
                 </p>
               </div>
             </div>
@@ -383,7 +393,7 @@ LANGUAGES & COMPETENCIES
                   </div>
                   <div className="flex items-center space-x-2">
                     <a
-                      href="/Nitish_Kumar_Resume.pdf"
+                      href="/Nitish_Kumar_Resume.pdf?v=20260412"
                       download="Nitish_Kumar_Resume.pdf"
                       className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold flex items-center space-x-1"
                     >
@@ -402,6 +412,7 @@ LANGUAGES & COMPETENCIES
                 </div>
                 <div className="flex-1 w-full min-h-[620px] h-[78vh]">
                   <iframe
+                    ref={resumeIframeRef}
                     src="/resume"
                     title="Nitish Kumar — Professional Resume Website"
                     className="w-full h-full border-0"
@@ -495,14 +506,14 @@ LANGUAGES & COMPETENCIES
                   <section className="space-y-1.5">
                     <div className="flex items-center justify-between border-b-[1.5px] border-[#0F172A] dark:border-white pb-0.5">
                       <h2 className="text-xs font-extrabold uppercase tracking-widest text-[#0F172A] dark:text-white">
-                        Professional Summary
+                        Professional Profile
                       </h2>
                       <span className="text-[10px] text-[#64748B] dark:text-[#8E9BB0] font-mono">
-                        FOCUS: DATA SCIENCE & CYBER SEC
+                        DATA ANALYSIS · COMPUTER NETWORKING
                       </span>
                     </div>
                     <p className="text-[12.5px] text-[#334155] dark:text-[#94A3B8] leading-relaxed text-justify">
-                      Proactive Computer Science undergraduate (BCA) at Mangalayatan University with deep curiosity in Data Science lifecycles, Machine Learning models, and Cyber Security defenses. Experienced in configuring predictive regression architectures with Python (Scikit-learn, Pandas, NumPy), conducting exploratory data analysis, and performing vulnerability assessment and network reconnaissance across Linux environments. Eager to solve challenging problems across data-driven engineering and network security operations.
+                      Analytical and detail-oriented Bachelor of Computer Applications (BCA) undergraduate at Mangalayatan University with a core focus on Data Analysis and Computer Networking, complemented by Cyber Security fundamentals. Skilled in Python, SQL, Pandas, NumPy, Power BI, and Scikit-learn for data cleaning, Exploratory Data Analysis (EDA), KPI visualization, and predictive modeling. Grounded in TCP/IP protocols, the OSI model, routing fundamentals, network defense, and Linux environments (Kali Linux, Parrot OS), with part-time experience building practical web utilities.
                     </p>
                   </section>
 
@@ -537,13 +548,13 @@ LANGUAGES & COMPETENCIES
                       </div>
                       <ul className="list-disc list-inside text-xs space-y-1 text-[#334155] dark:text-[#94A3B8] ml-1">
                         <li>
-                          Core studies in <strong className="font-semibold text-[#0F172A] dark:text-white">Data Structures & Algorithms, Relational Database Management (DBMS), Computer Networks, and Operating Systems</strong>.
+                          Core coursework in <strong className="font-semibold text-[#0F172A] dark:text-white">Data Analysis, Computer Networking (TCP/IP, OSI Model, Routing), Relational DBMS (SQL), Data Structures &amp; Algorithms, and Operating Systems</strong>.
                         </li>
                         <li>
-                          Active practitioner in <strong className="font-semibold text-[#0F172A] dark:text-white">Linux environments (Kali Linux, Parrot OS)</strong> for ethical network reconnaissance, packet analysis, and system security tests.
+                          Building practical <strong className="font-semibold text-[#0F172A] dark:text-white">data analysis, EDA, and predictive modeling workflows</strong> using Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn, and Streamlit.
                         </li>
                         <li>
-                          Hands-on development of automated data analysis scripts and interactive web applications using Python.
+                          Practicing <strong className="font-semibold text-[#0F172A] dark:text-white">network protocol analysis, network defense, and vulnerability assessment</strong> in <strong className="font-semibold text-[#0F172A] dark:text-white">Kali Linux and Parrot OS</strong> environments.
                         </li>
                       </ul>
                     </article>
@@ -562,7 +573,7 @@ LANGUAGES & COMPETENCIES
                       </div>
                       <ul className="list-disc list-inside text-xs space-y-0.5 text-[#334155] dark:text-[#94A3B8] ml-1">
                         <li>
-                          Rigorous mathematical background in discrete calculus, probability distribution, algebra, and physics problem solving.
+                          Graduated with focus in Mathematics, Physics, and Chemistry, developing strong quantitative reasoning, probability, and analytical problem-solving skills.
                         </li>
                       </ul>
                     </article>
@@ -595,16 +606,22 @@ LANGUAGES & COMPETENCIES
                     </div>
 
                     <div className="space-y-2 text-xs">
-                      {/* Languages */}
+                      {/* Data Analysis & Visualization */}
                       <div className="flex flex-col sm:flex-row sm:items-baseline gap-1.5">
                         <span className="font-bold text-[#0F172A] dark:text-white sm:w-44 shrink-0 uppercase tracking-tight text-[11px]">
-                          Programming Languages:
+                          Data Analysis &amp; BI:
                         </span>
                         <div className="flex flex-wrap gap-1.5">
                           <span className="bg-blue-50 dark:bg-blue-950/60 text-[#1764E8] dark:text-blue-300 font-semibold px-2 py-0.5 rounded border border-blue-200 dark:border-blue-800/60">
                             Python (Proficient)
                           </span>
-                          {['C/C++', 'SQL (PostgreSQL, MySQL)', 'JavaScript (ES6+)', 'HTML5', 'CSS3'].map((item) => (
+                          <span className="bg-blue-50 dark:bg-blue-950/60 text-[#1764E8] dark:text-blue-300 font-semibold px-2 py-0.5 rounded border border-blue-200 dark:border-blue-800/60">
+                            Pandas &amp; NumPy
+                          </span>
+                          <span className="bg-blue-50 dark:bg-blue-950/60 text-[#1764E8] dark:text-blue-300 font-semibold px-2 py-0.5 rounded border border-blue-200 dark:border-blue-800/60">
+                            Power BI
+                          </span>
+                          {['SQL (DBMS)', 'Exploratory Data Analysis (EDA)', 'Matplotlib', 'Seaborn', 'Scikit-Learn'].map((item) => (
                             <span key={item} className="bg-[#F1F5F9] dark:bg-[#152136] text-[#334155] dark:text-[#CBD5E1] px-2 py-0.5 rounded border border-[#E2E8F0] dark:border-[#22324A]">
                               {item}
                             </span>
@@ -612,30 +629,19 @@ LANGUAGES & COMPETENCIES
                         </div>
                       </div>
 
-                      {/* Data Science & ML */}
+                      {/* Computer Networking & Security */}
                       <div className="flex flex-col sm:flex-row sm:items-baseline gap-1.5">
                         <span className="font-bold text-[#0F172A] dark:text-white sm:w-44 shrink-0 uppercase tracking-tight text-[11px]">
-                          Data Science & ML:
-                        </span>
-                        <div className="flex flex-wrap gap-1.5">
-                          {['Scikit-Learn', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'OpenCV', 'Exploratory Data Analysis (EDA)', 'Model Evaluation'].map((item) => (
-                            <span key={item} className="bg-[#F1F5F9] dark:bg-[#152136] text-[#334155] dark:text-[#CBD5E1] px-2 py-0.5 rounded border border-[#E2E8F0] dark:border-[#22324A]">
-                              {item}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Computer Networking & Cyber Security */}
-                      <div className="flex flex-col sm:flex-row sm:items-baseline gap-1.5">
-                        <span className="font-bold text-[#0F172A] dark:text-white sm:w-44 shrink-0 uppercase tracking-tight text-[11px]">
-                          Networking & Security:
+                          Networking &amp; Security:
                         </span>
                         <div className="flex flex-wrap gap-1.5">
                           <span className="bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-semibold px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/60">
-                            Computer Networking (TCP/IP & OSI)
+                            TCP/IP &amp; OSI Model
                           </span>
-                          {['Kali Linux', 'Parrot OS', 'Wireshark', 'Burp Suite', 'Nmap', 'Subnetting & Routing', 'Bug Bounty Hunting', 'Vulnerability Assessment'].map((item) => (
+                          <span className="bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-semibold px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/60">
+                            Subnetting &amp; Routing
+                          </span>
+                          {['Network Protocols', 'Network Defense', 'Kali Linux', 'Parrot OS', 'Vulnerability Assessment', 'Threat Analysis'].map((item) => (
                             <span key={item} className="bg-[#F1F5F9] dark:bg-[#152136] text-[#334155] dark:text-[#CBD5E1] px-2 py-0.5 rounded border border-[#E2E8F0] dark:border-[#22324A]">
                               {item}
                             </span>
@@ -643,13 +649,27 @@ LANGUAGES & COMPETENCIES
                         </div>
                       </div>
 
-                      {/* Developer Tools */}
+                      {/* Programming & Systems */}
                       <div className="flex flex-col sm:flex-row sm:items-baseline gap-1.5">
                         <span className="font-bold text-[#0F172A] dark:text-white sm:w-44 shrink-0 uppercase tracking-tight text-[11px]">
-                          Developer Tools & OS:
+                          Programming &amp; Systems:
                         </span>
                         <div className="flex flex-wrap gap-1.5">
-                          {['Git & GitHub', 'Linux / Bash Scripting', 'VS Code', 'Streamlit', 'Jupyter Notebook', 'Vite & React'].map((item) => (
+                          {['Python', 'SQL', 'C++', 'JavaScript', 'HTML5 / CSS3', 'Linux / Bash', 'Git & GitHub'].map((item) => (
+                            <span key={item} className="bg-[#F1F5F9] dark:bg-[#152136] text-[#334155] dark:text-[#CBD5E1] px-2 py-0.5 rounded border border-[#E2E8F0] dark:border-[#22324A]">
+                              {item}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Tools & Side Utilities */}
+                      <div className="flex flex-col sm:flex-row sm:items-baseline gap-1.5">
+                        <span className="font-bold text-[#0F172A] dark:text-white sm:w-44 shrink-0 uppercase tracking-tight text-[11px]">
+                          Tools &amp; Side Utilities:
+                        </span>
+                        <div className="flex flex-wrap gap-1.5">
+                          {['Streamlit', 'Jupyter Notebook', 'MS Excel', 'VS Code', 'OpenCV', 'Next.js / React (Part-Time)'].map((item) => (
                             <span key={item} className="bg-[#F1F5F9] dark:bg-[#152136] text-[#334155] dark:text-[#CBD5E1] px-2 py-0.5 rounded border border-[#E2E8F0] dark:border-[#22324A]">
                               {item}
                             </span>
@@ -664,10 +684,10 @@ LANGUAGES & COMPETENCIES
                     <div className="flex items-center justify-between border-b-[1.5px] border-[#0F172A] dark:border-white pb-0.5">
                       <h2 className="text-xs font-extrabold uppercase tracking-widest text-[#0F172A] dark:text-white flex items-center space-x-1.5">
                         <Code2 className="w-3.5 h-3.5 text-[#1764E8] dark:text-blue-400" />
-                        <span>Featured Technical Projects</span>
+                        <span>Technical Projects</span>
                       </h2>
                       <span className="text-[10px] text-[#64748B] dark:text-[#8E9BB0] font-mono">
-                        PRODUCTION CODE & APPS
+                        ANALYTICS &amp; PRACTICAL BUILDS
                       </span>
                     </div>
 
@@ -675,9 +695,9 @@ LANGUAGES & COMPETENCIES
                     <article className="space-y-1">
                       <div className="flex justify-between items-baseline font-bold text-[#0F172A] dark:text-white text-[13px]">
                         <span className="text-[#0F172A] dark:text-white flex items-center space-x-1.5">
-                          <span>Car Price Prediction System</span>
-                          <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.2 rounded border border-emerald-200 dark:border-emerald-800/40">
-                            ML Pipeline
+                          <span>Sales Prediction &amp; Marketing Analytics Dashboard</span>
+                          <span className="text-[10px] font-semibold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-1.5 py-0.2 rounded border border-blue-200 dark:border-blue-800/40">
+                            Data Analytics
                           </span>
                         </span>
                         <span className="font-semibold text-xs text-[#475569] dark:text-[#94A3B8]">
@@ -685,17 +705,14 @@ LANGUAGES & COMPETENCIES
                         </span>
                       </div>
                       <div className="text-xs italic text-[#475569] dark:text-[#94A3B8]">
-                        Python • Random Forest • Scikit-learn • Streamlit • Pandas • NumPy
+                        Python • Pandas • Linear Regression • Scikit-learn • Streamlit • Matplotlib • Seaborn
                       </div>
                       <ul className="list-disc list-inside text-xs space-y-1 text-[#334155] dark:text-[#94A3B8] ml-1">
                         <li>
-                          <strong className="font-semibold text-[#0F172A] dark:text-white">Engineered</strong> an end-to-end Machine Learning pipeline predicting used automobile resale valuations based on age, fuel metrics, transmission type, and mileage.
+                          <strong className="font-semibold text-[#0F172A] dark:text-white">Analyzed</strong> multi-channel advertising and sales datasets through structured Exploratory Data Analysis (EDA) using Pandas, Matplotlib, and Seaborn to uncover key revenue drivers.
                         </li>
                         <li>
-                          <strong className="font-semibold text-[#0F172A] dark:text-white">Trained and tuned</strong> a Random Forest Regressor using Scikit-learn with standard scalers and categorical feature encoding to maximize regression accuracy.
-                        </li>
-                        <li>
-                          <strong className="font-semibold text-[#0F172A] dark:text-white">Deployed</strong> an interactive web application with Streamlit and Matplotlib, delivering instant real-time market price estimations.
+                          <strong className="font-semibold text-[#0F172A] dark:text-white">Built and deployed</strong> a Linear Regression forecasting model and interactive Streamlit dashboard for marketing ROI evaluation.
                         </li>
                       </ul>
                     </article>
@@ -704,9 +721,9 @@ LANGUAGES & COMPETENCIES
                     <article className="space-y-1 pt-1">
                       <div className="flex justify-between items-baseline font-bold text-[#0F172A] dark:text-white text-[13px]">
                         <span className="text-[#0F172A] dark:text-white flex items-center space-x-1.5">
-                          <span>Sales Prediction & Marketing Analytics Dashboard</span>
-                          <span className="text-[10px] font-semibold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-1.5 py-0.2 rounded border border-blue-200 dark:border-blue-800/40">
-                            Predictive Analytics
+                          <span>Car Price Prediction System</span>
+                          <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.2 rounded border border-emerald-200 dark:border-emerald-800/40">
+                            Predictive ML
                           </span>
                         </span>
                         <span className="font-semibold text-xs text-[#475569] dark:text-[#94A3B8]">
@@ -714,14 +731,14 @@ LANGUAGES & COMPETENCIES
                         </span>
                       </div>
                       <div className="text-xs italic text-[#475569] dark:text-[#94A3B8]">
-                        Python • Scikit-learn • Linear Regression • Pandas • Seaborn • Plotly
+                        Python • Pandas • NumPy • Random Forest • Scikit-learn • Streamlit
                       </div>
                       <ul className="list-disc list-inside text-xs space-y-1 text-[#334155] dark:text-[#94A3B8] ml-1">
                         <li>
-                          <strong className="font-semibold text-[#0F172A] dark:text-white">Formulated</strong> predictive statistical models to forecast multi-channel revenue based on marketing expenditure and customer interaction signals.
+                          <strong className="font-semibold text-[#0F172A] dark:text-white">Processed and cleaned</strong> historical automobile datasets using Pandas and NumPy, applying categorical encoding and feature engineering across age, mileage, fuel type, and transmission.
                         </li>
                         <li>
-                          <strong className="font-semibold text-[#0F172A] dark:text-white">Conducted</strong> extensive Exploratory Data Analysis (EDA) utilizing Pandas, Seaborn, and Plotly to generate statistical correlation heatmaps and automated budgeting recommendations.
+                          <strong className="font-semibold text-[#0F172A] dark:text-white">Trained and deployed</strong> a Random Forest Regressor in Scikit-learn on Streamlit Cloud for real-time vehicle resale valuation estimates.
                         </li>
                       </ul>
                     </article>
@@ -730,24 +747,21 @@ LANGUAGES & COMPETENCIES
                     <article className="space-y-1 pt-1">
                       <div className="flex justify-between items-baseline font-bold text-[#0F172A] dark:text-white text-[13px]">
                         <span className="text-[#0F172A] dark:text-white flex items-center space-x-1.5">
-                          <span>Network Reconnaissance & Port Scanner</span>
-                          <span className="text-[10px] font-semibold text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/40 px-1.5 py-0.2 rounded border border-purple-200 dark:border-purple-800/40">
-                            Security Tool
+                          <span>Cafe Management System</span>
+                          <span className="text-[10px] font-semibold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 px-1.5 py-0.2 rounded border border-amber-200 dark:border-amber-800/40">
+                            Python CLI
                           </span>
                         </span>
                         <span className="font-semibold text-xs text-[#475569] dark:text-[#94A3B8]">
-                          2026
+                          2025
                         </span>
                       </div>
                       <div className="text-xs italic text-[#475569] dark:text-[#94A3B8]">
-                        Python • Socket Programming • Kali Linux • Wireshark • Nmap
+                        Python • CLI Application • Data Structures • Billing Logic
                       </div>
                       <ul className="list-disc list-inside text-xs space-y-1 text-[#334155] dark:text-[#94A3B8] ml-1">
                         <li>
-                          <strong className="font-semibold text-[#0F172A] dark:text-white">Authored</strong> socket-based port discovery scripts with concurrent thread pools to inspect exposed system ports and active service banners.
-                        </li>
-                        <li>
-                          <strong className="font-semibold text-[#0F172A] dark:text-white">Analyzed</strong> live TCP three-way handshakes and packet headers with Wireshark to identify network anomalies and protocol compliance.
+                          <strong className="font-semibold text-[#0F172A] dark:text-white">Built</strong> a terminal-based restaurant ordering and billing automation system with dynamic dictionary structures, multi-item cart tracking, input validation, and percentage-based discount invoicing.
                         </li>
                       </ul>
                     </article>
@@ -755,17 +769,22 @@ LANGUAGES & COMPETENCIES
                     {/* Project 4 */}
                     <article className="space-y-1 pt-1">
                       <div className="flex justify-between items-baseline font-bold text-[#0F172A] dark:text-white text-[13px]">
-                        <span>Modern Editorial Portfolio Hub</span>
+                        <span className="text-[#0F172A] dark:text-white flex items-center space-x-1.5">
+                          <span>OmniCraft — All-in-One Digital Utility Studio</span>
+                          <span className="text-[10px] font-semibold text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/40 px-1.5 py-0.2 rounded border border-purple-200 dark:border-purple-800/40">
+                            Side Project
+                          </span>
+                        </span>
                         <span className="font-semibold text-xs text-[#475569] dark:text-[#94A3B8]">
                           2026
                         </span>
                       </div>
                       <div className="text-xs italic text-[#475569] dark:text-[#94A3B8]">
-                        React 19 • TypeScript • Tailwind CSS • Motion • Express.js
+                        Next.js • TypeScript • Tailwind CSS • Supabase • PDF-Lib
                       </div>
                       <ul className="list-disc list-inside text-xs space-y-1 text-[#334155] dark:text-[#94A3B8] ml-1">
                         <li>
-                          Designed and deployed a responsive editorial developer portfolio featuring custom animations, interactive project gallery, and server-side assistant integrations.
+                          <strong className="font-semibold text-[#0F172A] dark:text-white">Created</strong> a privacy-focused web utility platform hosting 239+ browser-local tools (PDF, image, converters, calculators, developer &amp; security utilities) with instant ⌘K search and zero server uploads.
                         </li>
                       </ul>
                     </article>
@@ -776,24 +795,27 @@ LANGUAGES & COMPETENCIES
                     <div className="flex items-center justify-between border-b-[1.5px] border-[#0F172A] dark:border-white pb-0.5">
                       <h2 className="text-xs font-extrabold uppercase tracking-widest text-[#0F172A] dark:text-white flex items-center space-x-1.5">
                         <Award className="w-3.5 h-3.5 text-[#1764E8] dark:text-blue-400" />
-                        <span>Certifications & Accreditations</span>
+                        <span>Certifications &amp; Accreditations</span>
                       </h2>
                       <span className="text-[10px] text-[#64748B] dark:text-[#8E9BB0] font-mono">
-                        CREDENTIALS
+                        VERIFIED CREDENTIALS
                       </span>
                     </div>
                     <ul className="list-disc list-inside text-xs space-y-1 text-[#334155] dark:text-[#94A3B8] ml-1">
                       <li>
-                        <strong className="font-semibold text-[#0F172A] dark:text-white">Data Science Foundations</strong> – Skill India (Completed)
+                        <strong className="font-semibold text-[#0F172A] dark:text-white">Cyber Security</strong> – Skill India (NSDC) (2024)
                       </li>
                       <li>
-                        <strong className="font-semibold text-[#0F172A] dark:text-white">Cyber Security Professional</strong> – Skill India (Completed)
+                        <strong className="font-semibold text-[#0F172A] dark:text-white">Certificate in Cyber Security Fundamentals</strong> – Grant Thornton Bharat (LearningGT) (April 2026)
                       </li>
                       <li>
-                        <strong className="font-semibold text-[#0F172A] dark:text-white">Generative AI for Business</strong> – LearningGT (Completed)
+                        <strong className="font-semibold text-[#0F172A] dark:text-white">Marketing Automation E-learning Programme</strong> – Grant Thornton Bharat (LearningGT) (March 2026)
                       </li>
                       <li>
-                        <strong className="font-semibold text-[#0F172A] dark:text-white">Computer Networking & Security Basics</strong> – Academic Specialization
+                        <strong className="font-semibold text-[#0F172A] dark:text-white">Generative AI for Business E-learning Programme</strong> – Grant Thornton Bharat (LearningGT) (2026)
+                      </li>
+                      <li>
+                        <strong className="font-semibold text-[#0F172A] dark:text-white">Introduction to Artificial Intelligence</strong> – Simplilearn (2024)
                       </li>
                     </ul>
                   </section>
@@ -803,18 +825,18 @@ LANGUAGES & COMPETENCIES
                     <div className="flex items-center justify-between border-b-[1.5px] border-[#0F172A] dark:border-white pb-0.5">
                       <h2 className="text-xs font-extrabold uppercase tracking-widest text-[#0F172A] dark:text-white flex items-center space-x-1.5">
                         <ShieldCheck className="w-3.5 h-3.5 text-[#1764E8] dark:text-blue-400" />
-                        <span>Core Competencies & Languages</span>
+                        <span>Core Competencies &amp; Languages</span>
                       </h2>
                     </div>
                     <ul className="list-disc list-inside text-xs space-y-1 text-[#334155] dark:text-[#94A3B8] ml-1">
                       <li>
-                        <strong className="font-semibold text-[#0F172A] dark:text-white">Analytical Problem Solving</strong>: High proficiency in breaking down complex data pipelines, testing statistical assumptions, and debugging software.
+                        <strong className="font-semibold text-[#0F172A] dark:text-white">Core Strengths</strong>: Data Cleaning &amp; EDA, Power BI Reporting, Predictive Analytics, TCP/IP &amp; OSI Networking, and Network Defense Fundamentals.
                       </li>
                       <li>
                         <strong className="font-semibold text-[#0F172A] dark:text-white">Languages</strong>: English (Professional Working Proficiency), Hindi (Native / Bilingual).
                       </li>
                       <li>
-                        <strong className="font-semibold text-[#0F172A] dark:text-white">Professional Interests</strong>: Machine Learning automation, Penetration testing, Bug bounty programs, Computer networking protocols.
+                        <strong className="font-semibold text-[#0F172A] dark:text-white">Professional Interests</strong>: Data Analytics &amp; Business Intelligence, Computer Networking &amp; Protocols, Network Defense &amp; Cyber Security, AI Automation.
                       </li>
                     </ul>
                   </section>

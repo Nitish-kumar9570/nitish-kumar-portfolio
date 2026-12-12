@@ -12,7 +12,6 @@ import {
   Github,
   Search,
   X,
-  Sparkles,
   ArrowUpRight,
   Sun,
   Moon,
@@ -27,7 +26,6 @@ interface ProjectsPageProps {
   isDarkMode: boolean;
   onToggleTheme: () => void;
   onBackToHome: () => void;
-  onOpenChat: () => void;
   onOpenResume: () => void;
 }
 
@@ -35,8 +33,6 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
   isDarkMode,
   onToggleTheme,
   onBackToHome,
-  onOpenChat,
-  onOpenResume,
 }) => {
   const [projects] = useState<ProjectItem[]>(() => getStoredProjects());
   const [searchQuery, setSearchQuery] = useState('');
@@ -103,16 +99,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
             </button>
           </div>
 
-          {/* Right Action Controls: AI Chat, Resume, Theme Toggle */}
+          {/* Right Action Controls: Resume, Theme Toggle */}
           <div className="flex items-center space-x-2.5 sm:space-x-3">
-            <button
-              onClick={onOpenChat}
-              className="hidden sm:inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-[#EBF2FE] dark:bg-[#192841] text-xs font-semibold text-[#1764E8] dark:text-blue-300 hover:bg-[#d8e6fd] dark:hover:bg-[#223659] transition-colors cursor-pointer"
-              title="Ask Nitish AI Assistant"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-              <span>Ask AI</span>
-            </button>
 
             <a
               href="/resume/"
@@ -236,7 +224,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
               }`}
             >
               <Cpu className="w-3 h-3" />
-              <span>Machine Learning &amp; AI</span>
+              <span>Data Analysis &amp; ML</span>
             </button>
             <button
               onClick={() => setActiveCategory('cli')}
@@ -258,7 +246,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
               }`}
             >
               <Code2 className="w-3 h-3" />
-              <span>Web &amp; 3D Engineering</span>
+              <span>Web Utilities</span>
             </button>
           </div>
 
@@ -471,7 +459,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
               Interested in collaborating or building something together?
             </h3>
             <p className="text-xs text-[#58554F] dark:text-[#94A3B8] mt-1">
-              Nitish is open for research internships, software development, and freelance projects.
+              Nitish is open for internships and entry-level roles in Data Analysis, Computer Networking, and Cyber Security.
             </p>
           </div>
 

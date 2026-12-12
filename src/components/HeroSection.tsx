@@ -14,30 +14,26 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
 import { MinimalInteractiveDeck } from './MinimalInteractiveDeck.tsx';
-import { Sparkles, ArrowRight, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowRight, Github, Linkedin, Mail } from 'lucide-react';
 
 interface HeroSectionProps {
   isDarkMode: boolean;
-  onOpenStudio?: () => void;
-  onOpenChat: () => void;
   onOpenResume?: () => void;
 }
 
 const TARGET_NAME = 'NITISH KUMAR';
 
 const dynamicRoles = [
-  'FULL-STACK WEB DEVELOPER',
+  'DATA ANALYSIS & PYTHON ENTHUSIAST',
   'COMPUTER NETWORKING SPECIALIST',
   'BCA SCHOLAR (MANGALAYATAN UNIV)',
-  'DATA SCIENCE & PYTHON ENTHUSIAST',
-  'CYBER DEFENDER & SYSTEM BUILDER',
+  'PREDICTIVE ANALYTICS & ML BUILDER',
+  'CYBER SECURITY & LINUX LEARNER',
   'CREATIVE PROBLEM SOLVER',
 ];
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   isDarkMode,
-  onOpenStudio,
-  onOpenChat,
   onOpenResume,
 }) => {
   // Typewriter re-writing state ("pura mit ke fir se likhna")
@@ -202,7 +198,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 }`}
               ></span>
               <span className="text-[11px] sm:text-xs tracking-[0.24em] uppercase font-bold text-[#1764E8] dark:text-blue-300 font-sans">
-                {isReWriting ? '✦ RE-TYPING ON SCROLL ✦' : 'AVAILABLE FOR ROLES & INTERNSHIPS'}
+                AVAILABLE FOR ROLES &amp; INTERNSHIPS
               </span>
             </motion.div>
 
@@ -274,9 +270,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
                   className="inline-flex items-center space-x-2 text-xs sm:text-sm font-mono font-bold tracking-[0.22em] text-[#1764E8] dark:text-[#38BDF8] uppercase bg-blue-50/90 dark:bg-blue-950/50 px-4 py-1.5 rounded-full border border-blue-200/80 dark:border-blue-800/60 shadow-2xs backdrop-blur-xs"
                 >
-                  <span className="text-[10px] text-amber-500">✦</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#1764E8] dark:bg-[#38BDF8]" />
                   <span>{dynamicRoles[roleIndex]}</span>
-                  <span className="text-[10px] text-amber-500">✦</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#1764E8] dark:bg-[#38BDF8]" />
                 </motion.span>
               </AnimatePresence>
             </motion.div>
@@ -289,8 +285,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               transition={{ duration: 0.6, delay: 0.2 }}
               className="text-base sm:text-lg md:text-xl text-[#58554F] dark:text-[#94A3B8] max-w-2xl sm:max-w-3xl font-normal leading-relaxed"
             >
-              A <span className="font-semibold text-[#141310] dark:text-white">Full-Stack focused Web Developer</span> &amp;{' '}
-              <span className="font-semibold text-[#141310] dark:text-white">BCA Student</span> building data-driven websites, cybersecurity tools, and networking applications that lead to the success of the overall product.
+              A <span className="font-semibold text-[#141310] dark:text-white">Data Analysis &amp; Computer Networking</span> focused{' '}
+              <span className="font-semibold text-[#141310] dark:text-white">BCA Student</span> turning raw datasets into actionable insights, exploring network protocols &amp; security, and building practical digital tools.
             </motion.p>
 
             {/* Tech Stack Micro Highlights: Replaced React with Computer Networking */}
@@ -457,14 +453,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <span>About My Journey</span>
                 <span className="ml-1.5 text-xs">↗</span>
               </a>
-
-              <button
-                onClick={onOpenChat}
-                className="inline-flex items-center text-xs sm:text-sm font-semibold px-4 py-3 rounded-full border border-[#DEDCD4] dark:border-[#22324A] bg-white/80 dark:bg-[#152136]/80 text-[#1C1B18] dark:text-[#CBD5E1] hover:border-[#1764E8] hover:text-[#1764E8] transition-all cursor-pointer shadow-2xs"
-              >
-                <Sparkles className="w-3.5 h-3.5 mr-1.5 text-[#1764E8] dark:text-[#38BDF8]" />
-                <span>Ask AI Co-Pilot</span>
-              </button>
             </div>
           </motion.div>
 
@@ -479,7 +467,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <MinimalInteractiveDeck
               isDarkMode={isDarkMode}
               onOpenResume={onOpenResume}
-              onOpenChat={onOpenChat}
             />
           </motion.div>
         </div>

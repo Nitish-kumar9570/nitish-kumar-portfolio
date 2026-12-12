@@ -67,7 +67,7 @@ export const INITIAL_CERTIFICATES: CertificateItem[] = [
     verificationUrl: 'https://learninggt.com',
     logoType: 'learning-gt',
     imageUrl: '/image/Certificate_Marketing_Automation.png',
-    pdfUrl: '/assets/aistudio/Certificate_Marketing_Automation_-_Certificate_Marketing_Automation_9c81a95d.pdf',
+    pdfUrl: '/certificates/Certificate_Marketing_Automation.pdf',
     badge: '2026',
     accentColor: '#6D28D9',
   },
@@ -84,7 +84,7 @@ export const INITIAL_CERTIFICATES: CertificateItem[] = [
     verificationUrl: 'https://learninggt.com',
     logoType: 'learning-gt',
     imageUrl: '/image/Certificate_Cyber_Security_Fundamentals.png',
-    pdfUrl: '/assets/aistudio/Certificate_-_Certificate_a4d3965d.pdf',
+    pdfUrl: '/certificates/Certificate_Cyber_Security_Fundamentals.pdf',
     badge: '2026',
     accentColor: '#EA580C',
   },
@@ -116,10 +116,14 @@ export function getStoredCertificates(): CertificateItem[] {
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed) && parsed.length > 0) {
       const existingIds = new Set(parsed.map((c: CertificateItem) => c.id));
+      const hasLegacyAssetPath = parsed.some(
+        (c: CertificateItem) => c.pdfUrl?.includes('/assets/aistudio/') || c.imageUrl?.includes('/assets/aistudio/')
+      );
       const needsSync =
         !existingIds.has('marketing-automation') ||
         !existingIds.has('cyber-security-fundamentals') ||
-        existingIds.has('data-science');
+        existingIds.has('data-science') ||
+        hasLegacyAssetPath;
       if (needsSync) {
         const customCerts = parsed.filter((c: CertificateItem) => c.isCustom);
         const merged = [...INITIAL_CERTIFICATES, ...customCerts];

@@ -26,8 +26,8 @@ export const INITIAL_CERTIFICATES: CertificateItem[] = [
     id: 'cyber-security',
     title: 'Cyber Security',
     issuer: 'Skill India - NSDC',
-    year: '2024',
-    credentialId: 'SKILL-INDIA-CYBER-2024',
+    year: '2025',
+    credentialId: 'SKILL-INDIA-CYBER-2025',
     category: 'cloud',
     description:
       'Certified in Cyber Security by Skill India, with knowledge of network security, ethical hacking fundamentals, vulnerability assessment, and data protection techniques.',
@@ -92,7 +92,7 @@ export const INITIAL_CERTIFICATES: CertificateItem[] = [
     id: 'intro-ai',
     title: 'Introduction to Artificial Intelligence',
     issuer: 'Simpli Learn',
-    year: '2024',
+    year: '2025',
     credentialId: 'SIMPLI-AI-99410',
     category: 'ai',
     description:
@@ -119,11 +119,16 @@ export function getStoredCertificates(): CertificateItem[] {
       const hasLegacyAssetPath = parsed.some(
         (c: CertificateItem) => c.pdfUrl?.includes('/assets/aistudio/') || c.imageUrl?.includes('/assets/aistudio/')
       );
+      const hasOutdatedDates = parsed.some(
+        (c: CertificateItem) =>
+          (c.id === 'cyber-security' || c.id === 'intro-ai') && c.year === '2024'
+      );
       const needsSync =
         !existingIds.has('marketing-automation') ||
         !existingIds.has('cyber-security-fundamentals') ||
         existingIds.has('data-science') ||
-        hasLegacyAssetPath;
+        hasLegacyAssetPath ||
+        hasOutdatedDates;
       if (needsSync) {
         const customCerts = parsed.filter((c: CertificateItem) => c.isCustom);
         const merged = [...INITIAL_CERTIFICATES, ...customCerts];

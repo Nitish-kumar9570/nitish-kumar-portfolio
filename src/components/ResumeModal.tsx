@@ -159,11 +159,11 @@ TECHNICAL PROJECTS
    • Created a privacy-focused web utility platform hosting 239+ browser-local tools (PDF, image, converters, calculators, developer & security utilities) with instant ⌘K search and zero server uploads.
 
 CERTIFICATIONS
-• Cyber Security — Skill India (NSDC) (2024)
+• Cyber Security — Skill India (NSDC) (2025)
 • Certificate in Cyber Security Fundamentals — Grant Thornton Bharat (LearningGT) (April 2026)
 • Marketing Automation E-learning Programme — Grant Thornton Bharat (LearningGT) (March 2026)
 • Generative AI for Business E-learning Programme — Grant Thornton Bharat (LearningGT) (2026)
-• Introduction to Artificial Intelligence — Simplilearn (2024)
+• Introduction to Artificial Intelligence — Simplilearn (2025)
 
 LANGUAGES & COMPETENCIES
 • Languages: English (Professional Proficiency), Hindi (Native / Bilingual)
@@ -393,7 +393,7 @@ LANGUAGES & COMPETENCIES
                   </div>
                   <div className="flex items-center space-x-2">
                     <a
-                      href="/Nitish_Kumar_Resume.pdf?v=20260412"
+                      href="/Nitish_Kumar_Resume.pdf?v=20260413"
                       download="Nitish_Kumar_Resume.pdf"
                       className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold flex items-center space-x-1"
                     >
@@ -803,7 +803,7 @@ LANGUAGES & COMPETENCIES
                     </div>
                     <ul className="list-disc list-inside text-xs space-y-1 text-[#334155] dark:text-[#94A3B8] ml-1">
                       <li>
-                        <strong className="font-semibold text-[#0F172A] dark:text-white">Cyber Security</strong> – Skill India (NSDC) (2024)
+                        <strong className="font-semibold text-[#0F172A] dark:text-white">Cyber Security</strong> – Skill India (NSDC) (2025)
                       </li>
                       <li>
                         <strong className="font-semibold text-[#0F172A] dark:text-white">Certificate in Cyber Security Fundamentals</strong> – Grant Thornton Bharat (LearningGT) (April 2026)
@@ -815,7 +815,7 @@ LANGUAGES & COMPETENCIES
                         <strong className="font-semibold text-[#0F172A] dark:text-white">Generative AI for Business E-learning Programme</strong> – Grant Thornton Bharat (LearningGT) (2026)
                       </li>
                       <li>
-                        <strong className="font-semibold text-[#0F172A] dark:text-white">Introduction to Artificial Intelligence</strong> – Simplilearn (2024)
+                        <strong className="font-semibold text-[#0F172A] dark:text-white">Introduction to Artificial Intelligence</strong> – Simplilearn (2025)
                       </li>
                     </ul>
                   </section>

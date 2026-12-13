@@ -25,7 +25,7 @@ export interface EmbeddedFontBuffers {
 }
 
 const STORAGE_KEY = 'nk_attached_resume_pdf';
-export const OFFICIAL_RESUME_PDF_URL = '/Nitish_Kumar_Resume.pdf?v=20260412';
+export const OFFICIAL_RESUME_PDF_URL = '/Nitish_Kumar_Resume.pdf?v=20260413';
 
 export function getAttachedResumePdf(): AttachedResumePdf | null {
   if (typeof window === 'undefined') return null;
@@ -556,7 +556,7 @@ export function createOfficialResumePdf(fonts?: EmbeddedFontBuffers): jsPDF {
   // 6. CERTIFICATIONS
   // =========================================================================
   addSectionHeading('Certifications', 95);
-  addBullet([{ text: 'Cyber Security', bold: true }, { text: '– Skill India (NSDC) (2024)' }]);
+  addBullet([{ text: 'Cyber Security', bold: true }, { text: '– Skill India (NSDC) (2025)' }]);
   addBullet([
     { text: 'Certificate in Cyber Security Fundamentals', bold: true },
     { text: '– Grant Thornton Bharat (LearningGT) (April 2026)' },
@@ -571,7 +571,7 @@ export function createOfficialResumePdf(fonts?: EmbeddedFontBuffers): jsPDF {
   ]);
   addBullet([
     { text: 'Introduction to Artificial Intelligence', bold: true },
-    { text: '– Simplilearn (2024)' },
+    { text: '– Simplilearn (2025)' },
   ]);
 
   // =========================================================================

@@ -52,7 +52,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenResume }) => {
             transition={{ duration: 0.5, delay: 0.15 }}
             className="text-base md:text-lg text-[#58554F] dark:text-[#94A3B8] leading-relaxed"
           >
-            Hello! I&apos;m Nitish Kumar, a 2nd-year Bachelor of Computer Applications (BCA)
+            Hello! I&apos;m Nitish Kumar, a final-year Bachelor of Computer Applications (BCA)
             student at Mangalayatan University with a dedicated focus on{' '}
             <span className="font-semibold text-[#141310] dark:text-white">Data Analysis</span>{' '}
             and{' '}
@@ -127,7 +127,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenResume }) => {
                 ACADEMIC JOURNEY
               </span>
               <span className="px-3 py-1 text-xs font-semibold rounded-full bg-[#EBF2FE] dark:bg-[#192841] text-[#1764E8] dark:text-blue-300">
-                2nd Year (2024–Present)
+                Final Year (2024–Present)
               </span>
             </div>
 
@@ -179,7 +179,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenResume }) => {
               </a>
 
               <a
-                href="/Nitish_Kumar_Resume.pdf"
+                href="/Nitish_Kumar_Resume.pdf?v=20260414"
                 download="Nitish_Kumar_Resume.pdf"
                 className="inline-flex items-center text-xs font-semibold text-[#58554F] dark:text-[#CBD5E1] hover:text-[#1764E8] dark:hover:text-blue-400 hover:underline transition-colors"
               >

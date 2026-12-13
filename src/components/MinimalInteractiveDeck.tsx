@@ -126,7 +126,7 @@ export const MinimalInteractiveDeck: React.FC<MinimalInteractiveDeckProps> = () 
                 $ nitish --skills --verbose
               </p>
               <p className="text-slate-300">
-                &gt; BCA 2nd Year @ Mangalayatan University (Aligarh)
+                &gt; BCA Final Year @ Mangalayatan University (Aligarh)
               </p>
               <p className="text-slate-300">
                 &gt; Focused on Data Analysis, EDA &amp; Predictive Modeling

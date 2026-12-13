@@ -121,7 +121,7 @@ Analytical and detail-oriented Bachelor of Computer Applications (BCA) undergrad
 
 EDUCATION
 • Mangalayatan University, Aligarh, UP (2024 – Present)
-  Bachelor of Computer Applications (BCA) — 2nd Year
+  Bachelor of Computer Applications (BCA) — Final Year
   Key Coursework: Data Analysis, Computer Networking (TCP/IP, OSI Model, Routing), Relational DBMS (SQL), Data Structures & Algorithms, Operating Systems.
 
 • Bihar School Examination Board (BSEB), Patna (2021 – 2023)
@@ -231,7 +231,7 @@ LANGUAGES & COMPETENCIES
                   </span>
                 </div>
                 <p className="text-xs text-[#737067] dark:text-[#8E9CB2] mt-0.5">
-                  BCA 2nd Year · Data Analysis &amp; Computer Networking · Mangalayatan University
+                  BCA Final Year · Data Analysis &amp; Computer Networking · Mangalayatan University
                 </p>
               </div>
             </div>
@@ -393,7 +393,7 @@ LANGUAGES & COMPETENCIES
                   </div>
                   <div className="flex items-center space-x-2">
                     <a
-                      href="/Nitish_Kumar_Resume.pdf?v=20260413"
+                      href="/Nitish_Kumar_Resume.pdf?v=20260414"
                       download="Nitish_Kumar_Resume.pdf"
                       className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold flex items-center space-x-1"
                     >
@@ -535,7 +535,7 @@ LANGUAGES & COMPETENCIES
                         <span className="flex items-center space-x-2">
                           <span>Mangalayatan University</span>
                           <span className="text-[11px] font-normal text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-2 py-0.2 rounded border border-blue-200 dark:border-blue-900/50">
-                            2nd Year Enrolled
+                            Final Year Student
                           </span>
                         </span>
                         <span className="font-semibold text-xs text-[#475569] dark:text-[#94A3B8]">

@@ -25,7 +25,7 @@ export interface EmbeddedFontBuffers {
 }
 
 const STORAGE_KEY = 'nk_attached_resume_pdf';
-export const OFFICIAL_RESUME_PDF_URL = '/Nitish_Kumar_Resume.pdf?v=20260413';
+export const OFFICIAL_RESUME_PDF_URL = '/Nitish_Kumar_Resume.pdf?v=20260414';
 
 export function getAttachedResumePdf(): AttachedResumePdf | null {
   if (typeof window === 'undefined') return null;
@@ -387,7 +387,7 @@ export function createOfficialResumePdf(fonts?: EmbeddedFontBuffers): jsPDF {
   addEntryHeader(
     'Mangalayatan University',
     '2024 – Present',
-    'Bachelor of Computer Applications (BCA) — 2nd Year',
+    'Bachelor of Computer Applications (BCA) — Final Year',
     'Aligarh, UP',
     95
   );
